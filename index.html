@@ -8,26 +8,28 @@
 <title>Phrist Home Journey | Find Your PHirst Home</title>
 <style>
   :root {
-    --bg: #fafafa;
-    --surface: #ffffff;
-    --text: #1a1a1a;
-    --text-muted: #5a5a5a;
-    --border: #e8e8e8;
-    --primary: #0a4d3c;
-    --primary-light: #1a6b54;
-    --accent: #c8a45c;
-    --shadow: 0 4px 16px rgba(0,0,0,0.08);
+    --bg: #FCF8F8;
+    --surface: #FBEFEF;
+    --surface-alt: #F9DFDF;
+    --accent: #F5AFAF;
+    --text: #3a2a2a;
+    --text-muted: #7a6565;
+    --border: #e8d5d5;
+    --primary: #b56565;
+    --primary-dark: #8f4a4a;
+    --shadow: 0 4px 16px rgba(140, 80, 80, 0.10);
   }
   [data-theme="dark"] {
-    --bg: #121212;
-    --surface: #1e1e1e;
-    --text: #f0f0f0;
-    --text-muted: #a0a0a0;
-    --border: #2c2c2c;
-    --primary: #2e8b6e;
-    --primary-light: #3aa882;
-    --accent: #d4b46c;
-    --shadow: 0 4px 16px rgba(0,0,0,0.4);
+    --bg: #1a1414;
+    --surface: #241c1c;
+    --surface-alt: #2e2222;
+    --accent: #F5AFAF;
+    --text: #f5e8e8;
+    --text-muted: #b8a0a0;
+    --border: #3a2c2c;
+    --primary: #e08a8a;
+    --primary-dark: #c97070;
+    --shadow: 0 4px 16px rgba(0,0,0,0.45);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -62,7 +64,7 @@
   }
   nav a:hover { border-bottom-color: var(--primary); color: var(--primary); }
   .fb-link {
-    background: #1877f2; color: #fff !important;
+    background: var(--primary); color: #fff !important;
     padding: 0.4rem 0.9rem !important; border-radius: 6px;
     border-bottom: none !important; font-weight: 500;
   }
@@ -84,15 +86,14 @@
 
   /* Hero */
   .hero {
-    background: linear-gradient(135deg, #0a4d3c 0%, #1a6b54 100%);
-    color: #fff; text-align: center;
+    background: linear-gradient(135deg, var(--surface-alt) 0%, var(--accent) 100%);
+    color: var(--text); text-align: center;
     padding: 4.5rem 1.5rem;
   }
-  [data-theme="dark"] .hero { background: linear-gradient(135deg, #0d3b2e 0%, #145a45 100%); }
-  .hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 0.75rem; letter-spacing: -0.5px; }
-  .hero p { font-size: clamp(1rem, 2vw, 1.15rem); opacity: 0.92; max-width: 620px; margin: 0 auto 1.75rem; }
+  .hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 0.75rem; letter-spacing: -0.5px; color: var(--primary-dark); }
+  .hero p { font-size: clamp(1rem, 2vw, 1.15rem); opacity: 0.85; max-width: 620px; margin: 0 auto 1.75rem; }
   .btn {
-    display: inline-block; background: var(--accent); color: #1a1a1a;
+    display: inline-block; background: var(--primary); color: #fff;
     padding: 0.8rem 2.2rem; border-radius: 8px; text-decoration: none;
     font-weight: 600; transition: transform 0.15s, box-shadow 0.15s;
     box-shadow: 0 4px 14px rgba(0,0,0,0.15); border: none; cursor: pointer;
@@ -104,9 +105,13 @@
   section { padding: 3.5rem 1.5rem; max-width: 1200px; margin: 0 auto; }
   section h2 {
     font-size: clamp(1.4rem, 3vw, 1.85rem); margin-bottom: 1.5rem;
-    color: var(--primary); border-left: 4px solid var(--accent);
+    color: var(--primary-dark); border-left: 4px solid var(--accent);
     padding-left: 0.75rem;
   }
+
+  /* Centered tripping */
+  #tripping { text-align: center; }
+  #tripping .tripping-form { margin: 0 auto; text-align: left; }
 
   /* Filter bar */
   .filter-bar {
@@ -135,23 +140,23 @@
   .project-tile {
     position: relative; border-radius: 10px; overflow: hidden;
     aspect-ratio: 4 / 3; cursor: pointer;
-    background: linear-gradient(135deg, #2a2a2a, #4a4a4a);
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
     border: 2px solid transparent;
     transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
     display: flex; align-items: center; justify-content: center;
   }
   .project-tile:hover {
     transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+    box-shadow: 0 10px 28px rgba(140, 80, 80, 0.28);
     border-color: var(--accent);
   }
   .project-tile::before {
     content: ''; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.65) 100%);
+    background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.55) 100%);
     transition: background 0.3s;
   }
   .project-tile:hover::before {
-    background: linear-gradient(180deg, rgba(10,77,60,0.25) 0%, rgba(10,77,60,0.75) 100%);
+    background: linear-gradient(180deg, rgba(181,101,101,0.25) 0%, rgba(143,74,74,0.75) 100%);
   }
   .tile-name {
     position: relative; z-index: 2; color: #fff;
@@ -164,7 +169,7 @@
   .project-tile:hover .tile-name { transform: scale(1.08); }
   .tile-location {
     position: absolute; bottom: 0.6rem; left: 0.7rem; z-index: 2;
-    color: rgba(255,255,255,0.85); font-size: 0.72rem;
+    color: rgba(255,255,255,0.9); font-size: 0.72rem;
     text-transform: uppercase; letter-spacing: 1px;
   }
   @media (max-width: 600px) {
@@ -173,7 +178,7 @@
     .tile-location { font-size: 0.68rem; }
   }
 
-  /* Project Detail View (overlay) */
+  /* Project Detail View */
   #detailView {
     display: none;
     position: fixed; inset: 0; z-index: 200;
@@ -195,41 +200,53 @@
   }
   .back-btn:hover { border-color: var(--primary); color: var(--primary); }
   .detail-hero {
-    background: linear-gradient(135deg, #0a4d3c, #1a6b54);
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
     color: #fff; border-radius: 12px; padding: 2.5rem 2rem;
     margin-bottom: 1.5rem;
   }
   .detail-hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 0.5rem; }
-  .detail-hero .detail-loc { opacity: 0.85; font-size: 1rem; }
-  .detail-hero .detail-address { margin-top: 0.75rem; font-size: 0.9rem; opacity: 0.8; }
-  .detail-section {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 10px; padding: 1.5rem; margin-bottom: 1.25rem;
-  }
-  .detail-section h3 {
-    color: var(--primary); font-size: 1.1rem; margin-bottom: 0.75rem;
-    border-left: 3px solid var(--accent); padding-left: 0.6rem;
-  }
-  .detail-section ul { list-style: none; padding-left: 0; }
-  .detail-section ul li {
-    padding: 0.35rem 0; font-size: 0.95rem; color: var(--text-muted);
+  .detail-hero .detail-loc { opacity: 0.9; font-size: 1rem; }
+  .detail-hero .detail-address { margin-top: 0.75rem; font-size: 0.9rem; opacity: 0.85; }
+
+  /* Bulletin style (no boxes) */
+  .bulletin-section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
     border-bottom: 1px solid var(--border);
   }
-  .detail-section ul li:last-child { border-bottom: none; }
-  .amenity-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 0.75rem;
+  .bulletin-section:last-of-type { border-bottom: none; }
+  .bulletin-section h3 {
+    color: var(--primary-dark); font-size: 1.1rem; margin-bottom: 0.6rem;
+    border-left: 3px solid var(--accent); padding-left: 0.6rem;
   }
-  .amenity-item {
-    background: var(--bg); padding: 0.75rem 1rem; border-radius: 8px;
-    font-size: 0.9rem; font-weight: 500; color: var(--text);
+  .bulletin-section ul { list-style: none; padding-left: 0; }
+  .bulletin-section ul li {
+    padding: 0.4rem 0; font-size: 0.95rem; color: var(--text-muted);
+    border-bottom: 1px dashed var(--border);
+  }
+  .bulletin-section ul li:last-child { border-bottom: none; }
+  .bulletin-section p { font-size: 0.95rem; color: var(--text-muted); padding: 0.3rem 0; }
+  .amenity-list {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .amenity-list span {
+    font-size: 0.88rem; color: var(--text);
+    padding: 0.25rem 0; margin-right: 0.75rem;
+  }
+  .amenity-list span::before { content: '• '; color: var(--accent); font-weight: 700; }
+
+  /* Google Map */
+  .map-wrap {
+    margin: 1rem 0 1.5rem;
+    border-radius: 10px; overflow: hidden;
     border: 1px solid var(--border);
   }
+  .map-wrap iframe { width: 100%; height: 280px; border: 0; display: block; }
+
   .detail-cta {
     text-align: center; margin-top: 1.5rem;
     display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
   }
-  .detail-cta .btn { padding: 0.85rem 2rem; }
 
   /* Tripping form */
   .tripping-form {
@@ -259,14 +276,14 @@
     font-size: 1rem; font-weight: 600; cursor: pointer;
     width: 100%; transition: background 0.2s, transform 0.15s;
   }
-  .form-submit:hover { background: var(--primary-light); transform: translateY(-1px); }
+  .form-submit:hover { background: var(--primary-dark); transform: translateY(-1px); }
   .form-submit:disabled { opacity: 0.6; cursor: not-allowed; }
   .form-status { margin-top: 0.75rem; font-size: 0.9rem; text-align: center; }
 
   /* Contact */
   .contact-info { display: flex; flex-wrap: wrap; gap: 2rem; }
   .contact-item { font-size: 0.95rem; }
-  .contact-item strong { color: var(--primary); }
+  .contact-item strong { color: var(--primary-dark); }
   .contact-item a { color: var(--primary); }
 
   /* Footer */
@@ -276,6 +293,8 @@
     color: var(--text-muted); background: var(--surface);
     transition: background 0.3s, border-color 0.3s;
   }
+  footer p { margin-bottom: 0.35rem; }
+  footer .foot-brand { font-weight: 600; color: var(--primary-dark); }
 
   /* Toast */
   .toast {
@@ -289,6 +308,40 @@
     max-width: 90vw; text-align: center;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Terms Modal */
+  #termsModal {
+    display: none;
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(30, 20, 20, 0.75);
+    align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+  #termsModal.open { display: flex; }
+  .terms-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-width: 560px; width: 100%;
+    max-height: 85vh; overflow-y: auto;
+    padding: 1.75rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    animation: slideUp 0.3s ease;
+  }
+  .terms-box h2 {
+    color: var(--primary-dark); font-size: 1.3rem; margin-bottom: 0.75rem;
+  }
+  .terms-box p, .terms-box li {
+    font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;
+  }
+  .terms-box ul { padding-left: 1.2rem; margin-bottom: 0.75rem; }
+  .terms-accept {
+    background: var(--primary); color: #fff; border: none;
+    padding: 0.75rem 1.5rem; border-radius: 8px;
+    font-size: 1rem; font-weight: 600; cursor: pointer;
+    width: 100%; margin-top: 0.75rem;
+  }
+  .terms-accept:hover { background: var(--primary-dark); }
 </style>
 </head>
 <body>
@@ -370,7 +423,9 @@
 </section>
 
 <footer>
-  &copy; 2026 Phrist Home Journey. Independent property listing site. Prices upon inquiry.
+  <p class="foot-brand">Phrist Home Journey</p>
+  <p>&copy; 2026 Phrist Home Journey. Inquire now and check the latest computation.</p>
+  <p style="font-size:0.78rem; opacity:0.75;">Independent property listing site. All information subject to change without prior notice.</p>
 </footer>
 
 <!-- Project Detail Overlay -->
@@ -378,10 +433,27 @@
   <div class="detail-container" id="detailContainer"></div>
 </div>
 
+<!-- Terms Modal -->
+<div id="termsModal">
+  <div class="terms-box">
+    <h2>Terms &amp; Conditions</h2>
+    <p>Welcome to <strong>Phrist Home Journey</strong>. By using this website, you agree to the following:</p>
+    <ul>
+      <li>This site is an independent property inquiry platform and is not the official website of PHirst Park Homes.</li>
+      <li>All property details, prices, and computations are subject to change without prior notice.</li>
+      <li>Submitting an inquiry does not guarantee reservation or approval.</li>
+      <li>Your submitted information will be used solely for assisting with your property inquiry and will not be shared with unauthorized third parties.</li>
+      <li>Images, amenities, and travel times are for reference only and may vary.</li>
+    </ul>
+    <p>For questions, message us on our Facebook Page.</p>
+    <button class="terms-accept" id="termsAccept">I Agree &amp; Continue</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-// Complete project data (with details from official links)
+// Complete project data
 const projects = [
   {
     name: "Tanza", region: "Luzon", province: "Cavite",
@@ -608,6 +680,7 @@ grid.addEventListener('click', (e) => {
 });
 
 function openDetail(p) {
+  const mapQuery = encodeURIComponent(p.address + ", Philippines");
   detailContainer.innerHTML = `
     <button class="back-btn" onclick="closeDetail()">← Back to All Projects</button>
     <div class="detail-hero">
@@ -616,55 +689,63 @@ function openDetail(p) {
       <div class="detail-address">📍 ${p.address}</div>
     </div>
 
-    <div class="detail-section">
+    <div class="bulletin-section">
       <h3>Conceptive Amenities Brought to Life</h3>
-      <div class="amenity-grid">
-        ${p.amenities.map(a => `<div class="amenity-item">${a}</div>`).join('')}
+      <div class="amenity-list">
+        ${p.amenities.map(a => `<span>${a}</span>`).join('')}
       </div>
     </div>
 
-    <div class="detail-section">
+    <div class="bulletin-section">
       <h3>Stay Connected to Life's Essentials</h3>
-      <ul>
-        <li><strong>Address:</strong> ${p.address}</li>
-        ${p.gateways.length ? `<li><strong>Main Gateways:</strong> ${p.gateways.join(', ')}</li>` : ''}
-        ${p.travel.length ? `<li><strong>Travel Times:</strong> ${p.travel.join(' • ')}</li>` : ''}
-      </ul>
+      <p><strong>Address:</strong> ${p.address}</p>
+      ${p.gateways.length ? `<p><strong>Main Gateways:</strong> ${p.gateways.join(', ')}</p>` : ''}
+      ${p.travel.length ? `<p><strong>Travel Times:</strong> ${p.travel.join(' • ')}</p>` : ''}
+    </div>
+
+    <div class="map-wrap">
+      <iframe
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=${mapQuery}&output=embed">
+      </iframe>
     </div>
 
     ${p.landmarks.length ? `
-    <div class="detail-section">
+    <div class="bulletin-section">
       <h3>Common Landmarks</h3>
       <ul>${p.landmarks.map(x => `<li>${x}</li>`).join('')}</ul>
     </div>` : ''}
 
     ${p.schools.length ? `
-    <div class="detail-section">
+    <div class="bulletin-section">
       <h3>Schools</h3>
       <ul>${p.schools.map(x => `<li>${x}</li>`).join('')}</ul>
     </div>` : ''}
 
     ${p.hospitals.length ? `
-    <div class="detail-section">
+    <div class="bulletin-section">
       <h3>Hospitals</h3>
       <ul>${p.hospitals.map(x => `<li>${x}</li>`).join('')}</ul>
     </div>` : ''}
 
     ${p.leisure.length ? `
-    <div class="detail-section">
+    <div class="bulletin-section">
       <h3>Leisure Parks</h3>
       <ul>${p.leisure.map(x => `<li>${x}</li>`).join('')}</ul>
     </div>` : ''}
 
     ${p.industrial.length ? `
-    <div class="detail-section">
+    <div class="bulletin-section">
       <h3>Industrial Centers</h3>
       <ul>${p.industrial.map(x => `<li>${x}</li>`).join('')}</ul>
     </div>` : ''}
 
     <div class="detail-cta">
       <button class="btn" onclick="inquireFromDetail('${p.name}')">Book a Tripping / Inquire</button>
-      <a href="https://www.phirstparkhomes.com/projects/${p.name.toLowerCase().replace(/\s+/g, '-')}/" target="_blank" class="btn" style="background:var(--surface);color:var(--primary);border:1.5px solid var(--primary);">Official Page</a>
+    </div>
+    <div style="text-align:center; margin-top:1rem;">
+      <button class="back-btn" onclick="closeDetail()">← Back to All Projects</button>
     </div>
   `;
   detailView.classList.add('open');
@@ -678,7 +759,6 @@ function closeDetail() {
 
 function inquireFromDetail(name) {
   closeDetail();
-  // Do NOT force selection; just scroll to form and highlight
   document.getElementById('tripping').scrollIntoView({ behavior: 'smooth' });
   showToast(`Ready to inquire about ${name}. Please select it in the dropdown below.`);
 }
@@ -740,6 +820,19 @@ form.addEventListener('submit', (e) => {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Submit Inquiry';
     });
+});
+
+// Terms & Conditions Modal
+const termsModal = document.getElementById('termsModal');
+const termsAccept = document.getElementById('termsAccept');
+if (!localStorage.getItem('termsAccepted')) {
+  termsModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+termsAccept.addEventListener('click', () => {
+  localStorage.setItem('termsAccepted', 'true');
+  termsModal.classList.remove('open');
+  document.body.style.overflow = '';
 });
 </script>
 </body>
