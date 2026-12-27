@@ -4,173 +4,292 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="text-scale" content="scale">
+<meta name="description" content="Phrist Home Journey - Find your affordable PHirst Park Homes property across the Philippines. Book a tripping today.">
 <title>Phrist Home Journey | Find Your PHirst Home</title>
 <style>
+  :root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --text-muted: #5a5a5a;
+    --border: #e8e8e8;
+    --primary: #0a4d3c;
+    --primary-light: #1a6b54;
+    --accent: #c8a45c;
+    --shadow: 0 4px 16px rgba(0,0,0,0.08);
+    --badge-bg: #e8f5e9;
+    --badge-text: #2e7d32;
+  }
+  [data-theme="dark"] {
+    --bg: #121212;
+    --surface: #1e1e1e;
+    --text: #f0f0f0;
+    --text-muted: #a0a0a0;
+    --border: #2c2c2c;
+    --primary: #2e8b6e;
+    --primary-light: #3aa882;
+    --accent: #d4b46c;
+    --shadow: 0 4px 16px rgba(0,0,0,0.4);
+    --badge-bg: #1b3a2a;
+    --badge-text: #7ed9a8;
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.6;
-    color: #1a1a1a;
-    background: #fafafa;
+    color: var(--text);
+    background: var(--bg);
+    transition: background 0.3s, color 0.3s;
   }
+
   /* Header */
   header {
     position: sticky; top: 0; z-index: 100;
-    background: #fff;
-    border-bottom: 1px solid #e8e8e8;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
     padding: 0.75rem 1.5rem;
     display: flex; align-items: center; justify-content: space-between;
     flex-wrap: wrap;
+    transition: background 0.3s, border-color 0.3s;
   }
   .logo {
-    font-weight: 700; font-size: 1.25rem; color: #0a4d3c;
+    font-weight: 700; font-size: 1.25rem; color: var(--primary);
     text-decoration: none;
   }
-  .logo span { color: #c8a45c; }
-  nav { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+  .logo span { color: var(--accent); }
+  nav { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
   nav a {
-    text-decoration: none; color: #333; font-size: 0.95rem;
+    text-decoration: none; color: var(--text); font-size: 0.95rem;
     padding: 0.25rem 0; border-bottom: 2px solid transparent;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, color 0.2s;
   }
-  nav a:hover { border-bottom-color: #0a4d3c; }
+  nav a:hover { border-bottom-color: var(--primary); color: var(--primary); }
   .fb-link {
     background: #1877f2; color: #fff !important;
     padding: 0.4rem 0.9rem !important; border-radius: 6px;
     border-bottom: none !important; font-weight: 500;
   }
-  /* Mobile menu */
-  .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+  .header-actions { display: flex; gap: 0.5rem; align-items: center; }
+  .theme-toggle {
+    background: var(--bg); border: 1.5px solid var(--border);
+    width: 38px; height: 38px; border-radius: 50%;
+    cursor: pointer; font-size: 1.1rem; color: var(--text);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .theme-toggle:hover { border-color: var(--primary); transform: rotate(15deg); }
+  .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text); }
   @media (max-width: 768px) {
     nav { display: none; width: 100%; flex-direction: column; gap: 0.75rem; padding: 1rem 0; }
     nav.open { display: flex; }
     .menu-toggle { display: block; }
   }
+
   /* Hero */
   .hero {
     background: linear-gradient(135deg, #0a4d3c 0%, #1a6b54 100%);
     color: #fff; text-align: center;
-    padding: 4rem 1.5rem;
+    padding: 4.5rem 1.5rem;
   }
-  .hero h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); margin-bottom: 0.75rem; }
-  .hero p { font-size: clamp(1rem, 2vw, 1.15rem); opacity: 0.9; max-width: 600px; margin: 0 auto 1.5rem; }
+  [data-theme="dark"] .hero {
+    background: linear-gradient(135deg, #0d3b2e 0%, #145a45 100%);
+  }
+  .hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 0.75rem; letter-spacing: -0.5px; }
+  .hero p { font-size: clamp(1rem, 2vw, 1.15rem); opacity: 0.92; max-width: 620px; margin: 0 auto 1.75rem; }
   .btn {
-    display: inline-block; background: #c8a45c; color: #1a1a1a;
-    padding: 0.75rem 2rem; border-radius: 8px; text-decoration: none;
-    font-weight: 600; transition: transform 0.15s;
+    display: inline-block; background: var(--accent); color: #1a1a1a;
+    padding: 0.8rem 2.2rem; border-radius: 8px; text-decoration: none;
+    font-weight: 600; transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
   }
-  .btn:hover { transform: translateY(-2px); }
-  /* Section */
-  section { padding: 3rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.22); }
+
+  /* Sections */
+  section { padding: 3.5rem 1.5rem; max-width: 1200px; margin: 0 auto; }
   section h2 {
-    font-size: clamp(1.35rem, 3vw, 1.75rem); margin-bottom: 1.5rem;
-    color: #0a4d3c; border-left: 4px solid #c8a45c; padding-left: 0.75rem;
+    font-size: clamp(1.4rem, 3vw, 1.85rem); margin-bottom: 1.5rem;
+    color: var(--primary); border-left: 4px solid var(--accent);
+    padding-left: 0.75rem;
   }
-  /* Location filter */
+
+  /* Filter bar */
   .filter-bar {
-    display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+    display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.75rem;
+    position: sticky; top: 65px; z-index: 50;
+    background: var(--bg); padding: 0.75rem 0;
+    transition: background 0.3s;
   }
   .filter-btn {
-    padding: 0.45rem 1.1rem; border: 1.5px solid #0a4d3c;
-    background: #fff; color: #0a4d3c; border-radius: 20px;
-    cursor: pointer; font-size: 0.9rem; transition: all 0.2s;
+    padding: 0.5rem 1.15rem; border: 1.5px solid var(--primary);
+    background: var(--surface); color: var(--primary); border-radius: 20px;
+    cursor: pointer; font-size: 0.9rem; font-weight: 500;
+    transition: all 0.2s;
   }
   .filter-btn.active, .filter-btn:hover {
-    background: #0a4d3c; color: #fff;
+    background: var(--primary); color: #fff;
   }
-  /* Property grid */
-  .property-grid {
+
+  /* Project Grid (from 2nd screenshot) */
+  .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
   }
-  .property-card {
-    background: #fff; border-radius: 10px;
-    border: 1px solid #e8e8e8; padding: 1.25rem;
-    transition: box-shadow 0.2s;
+  @media (max-width: 600px) {
+    .project-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
   }
-  .property-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
-  .property-card h3 { font-size: 1.1rem; color: #0a4d3c; margin-bottom: 0.25rem; }
-  .property-location { font-size: 0.85rem; color: #666; margin-bottom: 0.75rem; }
-  .property-details { font-size: 0.9rem; color: #444; }
-  .property-details span { display: block; margin-bottom: 0.2rem; }
-  .property-price {
-    margin-top: 0.75rem; font-weight: 700; color: #c8a45c;
-    font-size: 1.05rem;
+  .project-tile {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+    background: linear-gradient(135deg, #2a2a2a, #4a4a4a);
+    border: 2px solid transparent;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    display: flex; align-items: center; justify-content: center;
   }
+  .project-tile:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+    border-color: var(--accent);
+  }
+  .project-tile::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.65) 100%);
+    transition: background 0.3s;
+  }
+  .project-tile:hover::before {
+    background: linear-gradient(180deg, rgba(10,77,60,0.25) 0%, rgba(10,77,60,0.75) 100%);
+  }
+  .tile-name {
+    position: relative; z-index: 2;
+    color: #fff; font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 700; font-style: italic;
+    text-align: center; padding: 0.5rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    letter-spacing: 0.5px;
+    transition: transform 0.25s;
+  }
+  .project-tile:hover .tile-name { transform: scale(1.08); }
+  .tile-location {
+    position: absolute; bottom: 0.6rem; left: 0.7rem; z-index: 2;
+    color: rgba(255,255,255,0.85); font-size: 0.72rem;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  /* Larger tap targets on mobile */
+  @media (max-width: 600px) {
+    .project-tile { aspect-ratio: 1 / 1; }
+    .tile-name { font-size: 1.15rem; }
+    .tile-location { font-size: 0.68rem; }
+  }
+
   /* Tripping form */
   .tripping-form {
-    background: #fff; border-radius: 10px;
-    border: 1px solid #e8e8e8; padding: 1.5rem;
-    max-width: 560px;
+    background: var(--surface); border-radius: 12px;
+    border: 1px solid var(--border); padding: 1.75rem;
+    max-width: 580px; box-shadow: var(--shadow);
+    transition: background 0.3s, border-color 0.3s;
   }
   .form-group { margin-bottom: 1rem; }
   .form-group label {
     display: block; font-size: 0.9rem; font-weight: 500;
-    margin-bottom: 0.3rem; color: #333;
+    margin-bottom: 0.35rem; color: var(--text);
   }
   .form-group input, .form-group select, .form-group textarea {
-    width: 100%; padding: 0.65rem 0.85rem;
-    border: 1.5px solid #ddd; border-radius: 6px;
+    width: 100%; padding: 0.7rem 0.9rem;
+    border: 1.5px solid var(--border); border-radius: 8px;
     font-size: 1rem; font-family: inherit;
+    background: var(--bg); color: var(--text);
+    transition: border-color 0.2s, background 0.3s;
   }
   .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-    outline: none; border-color: #0a4d3c;
+    outline: none; border-color: var(--primary);
   }
   .form-submit {
-    background: #0a4d3c; color: #fff; border: none;
-    padding: 0.75rem 2rem; border-radius: 8px;
+    background: var(--primary); color: #fff; border: none;
+    padding: 0.85rem 2rem; border-radius: 8px;
     font-size: 1rem; font-weight: 600; cursor: pointer;
-    width: 100%;
+    width: 100%; transition: background 0.2s, transform 0.15s;
   }
-  .form-submit:hover { background: #083d2f; }
+  .form-submit:hover { background: var(--primary-light); transform: translateY(-1px); }
+  .form-submit:disabled { opacity: 0.6; cursor: not-allowed; }
   .form-status { margin-top: 0.75rem; font-size: 0.9rem; text-align: center; }
+
   /* Contact */
   .contact-info { display: flex; flex-wrap: wrap; gap: 2rem; }
   .contact-item { font-size: 0.95rem; }
-  .contact-item strong { color: #0a4d3c; }
+  .contact-item strong { color: var(--primary); }
+  .contact-item a { color: var(--primary); }
+
   /* Footer */
   footer {
     text-align: center; padding: 2rem 1.5rem;
-    border-top: 1px solid #e8e8e8; font-size: 0.85rem; color: #888;
-    background: #fff;
+    border-top: 1px solid var(--border); font-size: 0.85rem;
+    color: var(--text-muted); background: var(--surface);
+    transition: background 0.3s, border-color 0.3s;
   }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--primary); color: #fff;
+    padding: 0.85rem 1.5rem; border-radius: 10px;
+    font-size: 0.9rem; font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    opacity: 0; transition: all 0.35s cubic-bezier(0.22,1,0.36,1);
+    z-index: 1000; pointer-events: none;
+    max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
 
 <header>
   <a href="#" class="logo">Phrist <span>Home Journey</span></a>
-  <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+  <div class="header-actions">
+    <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+    <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+  </div>
   <nav>
     <a href="#properties">Properties</a>
     <a href="#tripping">Book Tripping</a>
     <a href="#contact">Contact Us</a>
-    <a href="https://www.facebook.com/profile.php?id=61550473300792" target="_blank" class="fb-link">Facebook Page</a>
+    <a href="https://www.facebook.com/PhristHomeJourney" target="_blank" class="fb-link">Facebook Page</a>
   </nav>
 </header>
 
 <section class="hero">
   <h1>Find Your PHirst Home</h1>
-  <p>Affordable house and lot communities in Bulacan, Cavite, Laguna, Batangas, and more.</p>
+  <p>Affordable house and lot communities across the Philippines. Inquire today and book a tripping.</p>
   <a href="#properties" class="btn">View Properties</a>
 </section>
 
 <section id="properties">
-  <h2>Choose Your Property</h2>
+  <h2>Choose Your PHirst Property</h2>
+  <p style="color:var(--text-muted); margin-bottom:1rem; font-size:0.95rem;">
+    Tap any location to inquire or book a tripping. Prices available upon inquiry.
+  </p>
   <div class="filter-bar" id="filterBar">
-    <button class="filter-btn active" data-location="all">All</button>
-    <button class="filter-btn" data-location="Bulacan">Bulacan</button>
-    <button class="filter-btn" data-location="Cavite">Cavite</button>
-    <button class="filter-btn" data-location="Laguna">Laguna</button>
-    <button class="filter-btn" data-location="Batangas">Batangas</button>
+    <button class="filter-btn active" data-region="all">All Locations</button>
+    <button class="filter-btn" data-region="Luzon">Luzon</button>
+    <button class="filter-btn" data-region="Visayas">Visayas</button>
+    <button class="filter-btn" data-region="Mindanao">Mindanao</button>
   </div>
-  <div class="property-grid" id="propertyGrid"></div>
+  <div class="project-grid" id="projectGrid"></div>
 </section>
 
 <section id="tripping">
-  <h2>Book a Tripping</h2>
-  <p style="margin-bottom:1rem; color:#555;">Fill out the form and we'll get back to you to schedule your site visit.</p>
+  <h2>Book a Tripping / Inquire</h2>
+  <p style="margin-bottom:1rem; color:var(--text-muted);">
+    Fill out the form and we'll get back to you with pricing and schedule.
+  </p>
   <form class="tripping-form" id="trippingForm">
     <div class="form-group">
       <label for="name">Full Name *</label>
@@ -185,20 +304,16 @@
       <input type="tel" id="phone" name="Phone" required>
     </div>
     <div class="form-group">
-      <label for="location">Preferred Location *</label>
+      <label for="location">Preferred Project / Location *</label>
       <select id="location" name="Location" required>
-        <option value="">Select location</option>
-        <option value="Bulacan">Bulacan</option>
-        <option value="Cavite">Cavite</option>
-        <option value="Laguna">Laguna</option>
-        <option value="Batangas">Batangas</option>
+        <option value="">Select project</option>
       </select>
     </div>
     <div class="form-group">
       <label for="message">Message (Optional)</label>
-      <textarea id="message" name="Message" rows="3"></textarea>
+      <textarea id="message" name="Message" rows="3" placeholder="Ask about price, house models, or schedule..."></textarea>
     </div>
-    <button type="submit" class="form-submit">Submit Booking</button>
+    <button type="submit" class="form-submit" id="submitBtn">Submit Inquiry</button>
     <div class="form-status" id="formStatus"></div>
   </form>
 </section>
@@ -213,75 +328,135 @@
 </section>
 
 <footer>
-  &copy; 2026 Phrist Home Journey. Independent property listing site.
+  &copy; 2026 Phrist Home Journey. Independent property listing site. Prices upon inquiry.
 </footer>
 
+<div class="toast" id="toast"></div>
+
 <script>
-// Property data
-const properties = [
-  { name: "PHirst Park Homes Bulacan", location: "Bulacan", type: "Townhouse", beds: 2, baths: 1, floorArea: "40 sqm", price: "₱1.7M – ₱6.3M" },
-  { name: "PHirst Impressions Gen Tri", location: "Cavite", type: "Single Attached", beds: 3, baths: 2, floorArea: "54–100 sqm", price: "₱4.5M – ₱8.5M" },
-  { name: "PHirst Park Homes Calamba West", location: "Laguna", type: "Townhouse / Single", beds: 2, baths: 1, floorArea: "40–73 sqm", price: "₱1.8M – ₱6.0M" },
-  { name: "PHirst Park Homes Batangas", location: "Batangas", type: "Townhouse", beds: 2, baths: 1, floorArea: "40 sqm", price: "₱1.7M – ₱5.5M" },
-  { name: "PHirst Park Homes Tanza", location: "Cavite", type: "Townhouse / Single", beds: 3, baths: 2, floorArea: "54–100 sqm", price: "₱3.8M – ₱7.5M" },
-  { name: "PHirst Park Homes Tayabas", location: "Laguna", type: "Townhouse", beds: 2, baths: 1, floorArea: "40–54 sqm", price: "₱1.8M – ₱6.3M" }
+// ✅ Complete list of PHirst projects from screenshot
+const projects = [
+  { name: "Tanza", region: "Luzon", island: "Cavite" },
+  { name: "Gen Tri", region: "Luzon", island: "Cavite" },
+  { name: "Naic", region: "Luzon", island: "Cavite" },
+  { name: "Calamba", region: "Luzon", island: "Laguna" },
+  { name: "Calamba West", region: "Luzon", island: "Laguna" },
+  { name: "San Pablo", region: "Luzon", island: "Laguna" },
+  { name: "San Pablo East", region: "Luzon", island: "Laguna" },
+  { name: "Tayabas", region: "Luzon", island: "Quezon" },
+  { name: "Lipa", region: "Luzon", island: "Batangas" },
+  { name: "The Cove at Lipa", region: "Luzon", island: "Batangas" },
+  { name: "Sto. Tomas", region: "Luzon", island: "Batangas" },
+  { name: "Pandi", region: "Luzon", island: "Bulacan" },
+  { name: "Baliwag", region: "Luzon", island: "Bulacan" },
+  { name: "Batulao", region: "Luzon", island: "Batangas" },
+  { name: "Magalang", region: "Luzon", island: "Pampanga" },
+  { name: "Magalang East", region: "Luzon", island: "Pampanga" },
+  { name: "Balanga", region: "Luzon", island: "Bataan" },
+  { name: "Gapan", region: "Luzon", island: "Nueva Ecija" },
+  { name: "Bacolod", region: "Visayas", island: "Negros Occidental" },
+  { name: "Gen San", region: "Mindanao", island: "South Cotabato" }
 ];
 
-const grid = document.getElementById('propertyGrid');
+const grid = document.getElementById('projectGrid');
 const filterBar = document.getElementById('filterBar');
+const locationSelect = document.getElementById('location');
 
-function renderProperties(location) {
-  const filtered = location === 'all' ? properties : properties.filter(p => p.location === location);
+function renderProjects(region) {
+  const filtered = region === 'all' ? projects : projects.filter(p => p.region === region);
   grid.innerHTML = filtered.map(p => `
-    <div class="property-card">
-      <h3>${p.name}</h3>
-      <div class="property-location">📍 ${p.location}</div>
-      <div class="property-details">
-        <span>Type: ${p.type}</span>
-        <span>${p.beds} Bedroom${p.beds > 1 ? 's' : ''} · ${p.baths} Bathroom${p.baths > 1 ? 's' : ''}</span>
-        <span>Floor Area: ${p.floorArea}</span>
-      </div>
-      <div class="property-price">${p.price}</div>
+    <div class="project-tile" data-name="${p.name}" title="Inquire about ${p.name}">
+      <div class="tile-name">${p.name}</div>
+      <div class="tile-location">${p.island}</div>
     </div>
   `).join('');
 }
 
-renderProperties('all');
+function populateSelect() {
+  locationSelect.innerHTML = '<option value="">Select project</option>' +
+    projects.map(p => `<option value="${p.name} (${p.island})">${p.name} – ${p.island}</option>`).join('');
+}
+
+renderProjects('all');
+populateSelect();
 
 filterBar.addEventListener('click', (e) => {
   if (!e.target.classList.contains('filter-btn')) return;
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   e.target.classList.add('active');
-  renderProperties(e.target.dataset.location);
+  renderProjects(e.target.dataset.region);
 });
 
-// Tripping form → Google Sheets
-// IMPORTANT: Replace this URL with your deployed Google Apps Script Web App URL
-const SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+// Click tile -> auto-select form + scroll
+grid.addEventListener('click', (e) => {
+  const tile = e.target.closest('.project-tile');
+  if (!tile) return;
+  const name = tile.dataset.name;
+  const project = projects.find(p => p.name === name);
+  if (!project) return;
+  const optionValue = `${project.name} (${project.island})`;
+  locationSelect.value = optionValue;
+  document.getElementById('tripping').scrollIntoView({ behavior: 'smooth' });
+  showToast(`Selected: ${project.name}, ${project.island} — fill out the form to inquire.`);
+});
 
+// Dark mode
+const themeToggle = document.getElementById('themeToggle');
+const root = document.documentElement;
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme) {
+  root.setAttribute('data-theme', savedTheme);
+  themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+} else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  root.setAttribute('data-theme', 'dark');
+  themeToggle.textContent = '☀️';
+}
+themeToggle.addEventListener('click', () => {
+  const current = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', current);
+  themeToggle.textContent = current === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('theme', current);
+});
+
+// Toast
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+// Form submit
+const SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
 const form = document.getElementById('trippingForm');
 const status = document.getElementById('formStatus');
+const submitBtn = document.getElementById('submitBtn');
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
-  status.textContent = 'Submitting...';
-  status.style.color = '#666';
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting...';
+  status.textContent = 'Sending your inquiry...';
+  status.style.color = 'var(--text-muted)';
 
   const formData = new FormData(form);
-  fetch(SCRIPT_URL, {
-    method: 'POST',
-    body: formData,
-    mode: 'no-cors'
-  })
-  .then(() => {
-    status.textContent = '✅ Booking submitted! We will contact you soon.';
-    status.style.color = '#0a4d3c';
-    form.reset();
-  })
-  .catch(() => {
-    status.textContent = '❌ Submission failed. Please try again or message us on Facebook.';
-    status.style.color = '#c0392b';
-  });
+  fetch(SCRIPT_URL, { method: 'POST', body: formData, mode: 'no-cors' })
+    .then(() => {
+      status.textContent = '✅ Inquiry submitted! We will contact you soon.';
+      status.style.color = 'var(--primary)';
+      showToast('✅ Salamat! Makikipag-ugnayan kami sa lalong madaling panahon.');
+      form.reset();
+    })
+    .catch(() => {
+      status.textContent = '❌ Submission failed. Please try again or message us on Facebook.';
+      status.style.color = '#c0392b';
+    })
+    .finally(() => {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Inquiry';
+    });
 });
 </script>
 </body>
