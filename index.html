@@ -17,8 +17,6 @@
     --primary-light: #1a6b54;
     --accent: #c8a45c;
     --shadow: 0 4px 16px rgba(0,0,0,0.08);
-    --badge-bg: #e8f5e9;
-    --badge-text: #2e7d32;
   }
   [data-theme="dark"] {
     --bg: #121212;
@@ -30,8 +28,6 @@
     --primary-light: #3aa882;
     --accent: #d4b46c;
     --shadow: 0 4px 16px rgba(0,0,0,0.4);
-    --badge-bg: #1b3a2a;
-    --badge-text: #7ed9a8;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -58,7 +54,7 @@
     text-decoration: none;
   }
   .logo span { color: var(--accent); }
-  nav { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+  nav { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
   nav a {
     text-decoration: none; color: var(--text); font-size: 0.95rem;
     padding: 0.25rem 0; border-bottom: 2px solid transparent;
@@ -70,16 +66,16 @@
     padding: 0.4rem 0.9rem !important; border-radius: 6px;
     border-bottom: none !important; font-weight: 500;
   }
-  .header-actions { display: flex; gap: 0.5rem; align-items: center; }
   .theme-toggle {
     background: var(--bg); border: 1.5px solid var(--border);
-    width: 38px; height: 38px; border-radius: 50%;
-    cursor: pointer; font-size: 1.1rem; color: var(--text);
-    display: flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 50%;
+    cursor: pointer; font-size: 1rem; color: var(--text);
+    display: inline-flex; align-items: center; justify-content: center;
     transition: all 0.2s;
   }
   .theme-toggle:hover { border-color: var(--primary); transform: rotate(15deg); }
   .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text); }
+  .header-actions { display: flex; gap: 0.5rem; align-items: center; }
   @media (max-width: 768px) {
     nav { display: none; width: 100%; flex-direction: column; gap: 0.75rem; padding: 1rem 0; }
     nav.open { display: flex; }
@@ -92,16 +88,15 @@
     color: #fff; text-align: center;
     padding: 4.5rem 1.5rem;
   }
-  [data-theme="dark"] .hero {
-    background: linear-gradient(135deg, #0d3b2e 0%, #145a45 100%);
-  }
+  [data-theme="dark"] .hero { background: linear-gradient(135deg, #0d3b2e 0%, #145a45 100%); }
   .hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 0.75rem; letter-spacing: -0.5px; }
   .hero p { font-size: clamp(1rem, 2vw, 1.15rem); opacity: 0.92; max-width: 620px; margin: 0 auto 1.75rem; }
   .btn {
     display: inline-block; background: var(--accent); color: #1a1a1a;
     padding: 0.8rem 2.2rem; border-radius: 8px; text-decoration: none;
     font-weight: 600; transition: transform 0.15s, box-shadow 0.15s;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15); border: none; cursor: pointer;
+    font-size: 1rem;
   }
   .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.22); }
 
@@ -126,28 +121,20 @@
     cursor: pointer; font-size: 0.9rem; font-weight: 500;
     transition: all 0.2s;
   }
-  .filter-btn.active, .filter-btn:hover {
-    background: var(--primary); color: #fff;
-  }
+  .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #fff; }
 
-  /* Project Grid (from 2nd screenshot) */
+  /* Project Grid */
   .project-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 1rem;
   }
   @media (max-width: 600px) {
-    .project-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem;
-    }
+    .project-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
   }
   .project-tile {
-    position: relative;
-    border-radius: 10px;
-    overflow: hidden;
-    aspect-ratio: 4 / 3;
-    cursor: pointer;
+    position: relative; border-radius: 10px; overflow: hidden;
+    aspect-ratio: 4 / 3; cursor: pointer;
     background: linear-gradient(135deg, #2a2a2a, #4a4a4a);
     border: 2px solid transparent;
     transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
@@ -159,8 +146,7 @@
     border-color: var(--accent);
   }
   .project-tile::before {
-    content: '';
-    position: absolute; inset: 0;
+    content: ''; position: absolute; inset: 0;
     background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.65) 100%);
     transition: background 0.3s;
   }
@@ -168,13 +154,12 @@
     background: linear-gradient(180deg, rgba(10,77,60,0.25) 0%, rgba(10,77,60,0.75) 100%);
   }
   .tile-name {
-    position: relative; z-index: 2;
-    color: #fff; font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    position: relative; z-index: 2; color: #fff;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
     font-weight: 700; font-style: italic;
     text-align: center; padding: 0.5rem;
     text-shadow: 0 2px 8px rgba(0,0,0,0.6);
-    letter-spacing: 0.5px;
-    transition: transform 0.25s;
+    letter-spacing: 0.5px; transition: transform 0.25s;
   }
   .project-tile:hover .tile-name { transform: scale(1.08); }
   .tile-location {
@@ -182,12 +167,69 @@
     color: rgba(255,255,255,0.85); font-size: 0.72rem;
     text-transform: uppercase; letter-spacing: 1px;
   }
-  /* Larger tap targets on mobile */
   @media (max-width: 600px) {
     .project-tile { aspect-ratio: 1 / 1; }
     .tile-name { font-size: 1.15rem; }
     .tile-location { font-size: 0.68rem; }
   }
+
+  /* Project Detail View (overlay) */
+  #detailView {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: var(--bg); overflow-y: auto;
+    padding: 1.5rem;
+    animation: slideUp 0.3s ease;
+  }
+  #detailView.open { display: block; }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .detail-container { max-width: 900px; margin: 0 auto; }
+  .back-btn {
+    background: var(--surface); border: 1.5px solid var(--border);
+    color: var(--text); padding: 0.6rem 1.2rem; border-radius: 8px;
+    cursor: pointer; font-size: 0.9rem; font-weight: 500;
+    margin-bottom: 1.5rem; transition: all 0.2s;
+  }
+  .back-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .detail-hero {
+    background: linear-gradient(135deg, #0a4d3c, #1a6b54);
+    color: #fff; border-radius: 12px; padding: 2.5rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .detail-hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 0.5rem; }
+  .detail-hero .detail-loc { opacity: 0.85; font-size: 1rem; }
+  .detail-hero .detail-address { margin-top: 0.75rem; font-size: 0.9rem; opacity: 0.8; }
+  .detail-section {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.5rem; margin-bottom: 1.25rem;
+  }
+  .detail-section h3 {
+    color: var(--primary); font-size: 1.1rem; margin-bottom: 0.75rem;
+    border-left: 3px solid var(--accent); padding-left: 0.6rem;
+  }
+  .detail-section ul { list-style: none; padding-left: 0; }
+  .detail-section ul li {
+    padding: 0.35rem 0; font-size: 0.95rem; color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .detail-section ul li:last-child { border-bottom: none; }
+  .amenity-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.75rem;
+  }
+  .amenity-item {
+    background: var(--bg); padding: 0.75rem 1rem; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 500; color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .detail-cta {
+    text-align: center; margin-top: 1.5rem;
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  }
+  .detail-cta .btn { padding: 0.85rem 2rem; }
 
   /* Tripping form */
   .tripping-form {
@@ -254,11 +296,11 @@
 <header>
   <a href="#" class="logo">Phrist <span>Home Journey</span></a>
   <div class="header-actions">
-    <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
     <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
   </div>
   <nav>
     <a href="#properties">Properties</a>
+    <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
     <a href="#tripping">Book Tripping</a>
     <a href="#contact">Contact Us</a>
     <a href="https://www.facebook.com/PhristHomeJourney" target="_blank" class="fb-link">Facebook Page</a>
@@ -267,14 +309,14 @@
 
 <section class="hero">
   <h1>Find Your PHirst Home</h1>
-  <p>Affordable house and lot communities across the Philippines. Inquire today and book a tripping.</p>
+  <p>Affordable house and lot communities across the Philippines. Explore each project and inquire today.</p>
   <a href="#properties" class="btn">View Properties</a>
 </section>
 
 <section id="properties">
   <h2>Choose Your PHirst Property</h2>
   <p style="color:var(--text-muted); margin-bottom:1rem; font-size:0.95rem;">
-    Tap any location to inquire or book a tripping. Prices available upon inquiry.
+    Tap any location to see full details, amenities, and nearby establishments. Prices available upon inquiry.
   </p>
   <div class="filter-bar" id="filterBar">
     <button class="filter-btn active" data-region="all">All Locations</button>
@@ -331,50 +373,218 @@
   &copy; 2026 Phrist Home Journey. Independent property listing site. Prices upon inquiry.
 </footer>
 
+<!-- Project Detail Overlay -->
+<div id="detailView">
+  <div class="detail-container" id="detailContainer"></div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-// ✅ Complete list of PHirst projects from screenshot
+// Complete project data (with details from official links)
 const projects = [
-  { name: "Tanza", region: "Luzon", island: "Cavite" },
-  { name: "Gen Tri", region: "Luzon", island: "Cavite" },
-  { name: "Naic", region: "Luzon", island: "Cavite" },
-  { name: "Calamba", region: "Luzon", island: "Laguna" },
-  { name: "Calamba West", region: "Luzon", island: "Laguna" },
-  { name: "San Pablo", region: "Luzon", island: "Laguna" },
-  { name: "San Pablo East", region: "Luzon", island: "Laguna" },
-  { name: "Tayabas", region: "Luzon", island: "Quezon" },
-  { name: "Lipa", region: "Luzon", island: "Batangas" },
-  { name: "The Cove at Lipa", region: "Luzon", island: "Batangas" },
-  { name: "Sto. Tomas", region: "Luzon", island: "Batangas" },
-  { name: "Pandi", region: "Luzon", island: "Bulacan" },
-  { name: "Baliwag", region: "Luzon", island: "Bulacan" },
-  { name: "Batulao", region: "Luzon", island: "Batangas" },
-  { name: "Magalang", region: "Luzon", island: "Pampanga" },
-  { name: "Magalang East", region: "Luzon", island: "Pampanga" },
-  { name: "Balanga", region: "Luzon", island: "Bataan" },
-  { name: "Gapan", region: "Luzon", island: "Nueva Ecija" },
-  { name: "Bacolod", region: "Visayas", island: "Negros Occidental" },
-  { name: "Gen San", region: "Mindanao", island: "South Cotabato" }
+  {
+    name: "Tanza", region: "Luzon", province: "Cavite",
+    address: "Governor's Drive, Brgy. Tanauan, Tanza, Cavite",
+    travel: ["From Makati: 1hr 30mins", "From Manila: 1hr 40mins"],
+    gateways: ["Cavite Expressway (CAVITEX)", "South Luzon Expressway (SLEX)", "Aguinaldo Highway"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Play Pen", "Playground", "Bark Park", "Foot Reflexology", "Outdoor Gym", "Linear Park", "WiFi Nodes"],
+    landmarks: ["5 km to SM City Trece Martires; Walter Mart; Puregold", "5.5 km to Cavite Provincial Capitol", "45–50 km to NAIA"],
+    schools: ["Lyceum Cavite (10.6 km)", "Notre Dame of Trece Martires (3 km)"],
+    hospitals: ["General Emilio Aguinaldo Memorial Hospital (6 km)", "GenTri Doctors Medical Center (9.5 km)", "GenTri Medical Center and Hospital (10.2 km)"],
+    leisure: ["Sherwood Hills Golf Course (11 km)", "Eagle Ridge Golf and Country Club (13 km)"],
+    industrial: ["Cavite Export Processing Zone (26 km)", "First Cavite Industrial Estate (19 km)", "Gateway Business Park (14 km)"]
+  },
+  {
+    name: "Gen Tri", region: "Luzon", province: "Cavite",
+    address: "General Trias, Cavite",
+    travel: ["From Makati: approx. 1hr 20mins", "From Manila: approx. 1hr 30mins"],
+    gateways: ["Cavite Expressway (CAVITEX)", "South Luzon Expressway (SLEX)", "Aguinaldo Highway"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Play Pen"],
+    landmarks: ["Nearby commercial centers and schools in General Trias"],
+    schools: [], hospitals: [], leisure: [], industrial: []
+  },
+  {
+    name: "Calamba", region: "Luzon", province: "Laguna",
+    address: "Brgy. Palo Alto, Calamba, Laguna",
+    travel: ["From Makati: 1hr", "From Manila: 1hr 14mins"],
+    gateways: ["South Luzon Expressway (SLEX), Canlubang Exit"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Area)", "Plug N' Surf WiFi Area", "PHirst Stop", "Little Worm Climber", "Butterfly Net", "Adult Fitness Station", "Wellness Camp"],
+    landmarks: [],
+    schools: ["Calamba City Science High School", "Calamba Institute", "Canossa Academy", "Kapayapaan National High School"],
+    hospitals: ["Globe Care Medical Center", "Calamba Doctors Hospital", "St. John the Baptist", "Pamana Medical Center", "Dr. Jose P Rizal Memorial"],
+    leisure: ["SM City Calamba", "Waltermart", "Liana's", "iMall", "CityMall Calamba", "Riverview Resort", "Sailaya Resort"],
+    industrial: []
+  },
+  {
+    name: "Naic", region: "Luzon", province: "Cavite",
+    address: "Governor's Drive, Brgy. Halang, Sabang and San Roque, Naic, Cavite",
+    travel: ["From Makati: 1hr 30mins", "From Manila: 1hr 40mins"],
+    gateways: ["Cavite Expressway (CAVITEX)", "South Luzon Expressway (SLEX)", "Aguinaldo Highway"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Play Pen", "Playground", "Bark Park", "Foot Reflexology", "Outdoor Gym", "Linear Park", "WiFi Nodes"],
+    landmarks: ["4.9 km to Naic Town Plaza", "4.9 km to Diocesan Shrine of the Immaculate Conception", "1.4 km to Torres Farm and Resort", "13.2 km to Museo ng Paglilitis ni Andres Bonifacio"],
+    schools: ["Ciudad Nuevo de Naic National High School (700 m)", "Colegio De Naic (4.2 km)", "Colegio De Montessori (4.9 km)", "Immaculate Conception School (8.1 km)", "Naic National High School (8.4 km)"],
+    hospitals: ["First Filipino Saint Hospital (300 m)", "San Lorenzo Ruiz Hospital (4.5 km)", "Naic Medicare Hospital (4.7 km)", "Naic Doctors Hospital (5.0 km)"],
+    leisure: ["Saddle and Clubs Leisure Park (1.5 km)", "Aqua Mira Hotel & Resort (2.9 km)"],
+    industrial: ["Cavite Technopark (12 m)", "Ballers Republic Food Park (4.0 km)", "MedLine Dialysis Center (4.1 km)"]
+  },
+  {
+    name: "Calamba West", region: "Luzon", province: "Laguna",
+    address: "Calamba West, Laguna",
+    travel: ["Via SLEX"],
+    gateways: ["South Luzon Expressway (SLEX)"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
+    landmarks: [], schools: [], hospitals: [], leisure: [], industrial: []
+  },
+  {
+    name: "San Pablo", region: "Luzon", province: "Laguna",
+    address: "San Pablo, Laguna",
+    travel: ["Via SLEX"],
+    gateways: ["South Luzon Expressway (SLEX)"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
+    landmarks: [], schools: [], hospitals: [], leisure: [], industrial: []
+  },
+  {
+    name: "San Pablo East", region: "Luzon", province: "Laguna",
+    address: "San Pablo East, Laguna",
+    travel: ["Via SLEX"],
+    gateways: ["South Luzon Expressway (SLEX)"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
+    landmarks: [], schools: [], hospitals: [], leisure: [], industrial: []
+  },
+  {
+    name: "Tayabas", region: "Luzon", province: "Quezon",
+    address: "Tayabas, Quezon",
+    travel: ["Via SLEX / Quezon"],
+    gateways: ["South Luzon Expressway (SLEX)"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
+    landmarks: [], schools: [], hospitals: [], leisure: [], industrial: []
+  },
+  {
+    name: "Lipa", region: "Luzon", province: "Batangas",
+    address: "Lipa, Batangas",
+    travel: ["Via SLEX / STAR Tollway"],
+    gateways: ["South Luzon Expressway (SLEX)", "STAR Tollway"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
+    landmarks: [], schools: [], hospitals: [], leisure: [], industrial: []
+  },
+  {
+    name: "The Cove at Lipa", region: "Luzon", province: "Batangas",
+    address: "Lipa, Batangas",
+    travel: ["Via SLEX / STAR Tollway"],
+    gateways: ["South Luzon Expressway (SLEX)", "STAR Tollway"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
+    landmarks: [], schools: [], hospitals: [], leisure: [], industrial: []
+  },
+  {
+    name: "Sto. Tomas", region: "Luzon", province: "Batangas",
+    address: "Sto. Tomas, Batangas",
+    travel: ["Via SLEX"],
+    gateways: ["South Luzon Expressway (SLEX)"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
+    landmarks: [], schools: [], hospitals: [], leisure: [], industrial: []
+  },
+  {
+    name: "Pandi", region: "Luzon", province: "Bulacan",
+    address: "Pandi, Bulacan",
+    travel: ["Via NLEX"],
+    gateways: ["North Luzon Expressway (NLEX)"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
+    landmarks: [], schools: [], hospitals: [], leisure: [], industrial: []
+  },
+  {
+    name: "Baliwag", region: "Luzon", province: "Bulacan",
+    address: "Baliwag, Bulacan",
+    travel: ["Via NLEX"],
+    gateways: ["North Luzon Expressway (NLEX)"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
+    landmarks: [], schools: [], hospitals: [], leisure: [], industrial: []
+  },
+  {
+    name: "Batulao", region: "Luzon", province: "Batangas",
+    address: "Batulao, Batangas",
+    travel: ["Via SLEX / Tagaytay"],
+    gateways: ["South Luzon Expressway (SLEX)", "Tagaytay-Nasugbu Road"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
+    landmarks: [], schools: [], hospitals: [], leisure: [], industrial: []
+  },
+  {
+    name: "Magalang", region: "Luzon", province: "Pampanga",
+    address: "Magalang, Pampanga",
+    travel: ["From Quezon City: 2 hrs", "From Clark Airport: 30 mins"],
+    gateways: ["North Luzon Expressway (NLEX) via Angeles Exit", "MacArthur Highway", "Magalang-Angeles Road"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Play Pen"],
+    landmarks: [], schools: [], hospitals: [], leisure: [], industrial: []
+  },
+  {
+    name: "Magalang East", region: "Luzon", province: "Pampanga",
+    address: "Brgy. Santo Rosario, Magalang, Pampanga",
+    travel: ["From Quezon City: 2 hrs", "From Clark International Airport: 30 mins"],
+    gateways: ["North Luzon Expressway (NLEX) via Angeles Exit", "MacArthur Highway", "Magalang-Angeles Road"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Helicopter Slide", "Bus Monkey Bars", "Snake and Ladders", "Linear Park"],
+    landmarks: [],
+    schools: ["Pampanga State Agricultural University (PSAU)", "Angeles University Foundation", "Holy Angel University"],
+    hospitals: ["Angeles University Foundation Medical Center", "The Medical City Clark", "Ospital Ning Angeles"],
+    leisure: ["Clark Parade Grounds", "Clark Safari and Adventure Park", "Aqua Planet"],
+    industrial: ["Clark Freeport Zone", "TECO Industrial Park", "Calibutbut Industrial Park in Bacolor"]
+  },
+  {
+    name: "Balanga", region: "Luzon", province: "Bataan",
+    address: "Brgy. Cupang Proper & Brgy. Cataning, Balanga City, Bataan",
+    travel: ["From Makati: 2hrs 49mins", "From Manila: 3hrs 39mins"],
+    gateways: ["Bataan Provincial Highway"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Panorama Patch (Outdoor Cinema)", "Pass Central (Basketball Court)", "Play Pen", "Forest Park Balance Station", "Forest Park Log Station", "Forest Park Web Station", "Cycling Lane", "Jogging Lane"],
+    landmarks: [],
+    schools: ["Bataan Montessori School", "Bataan Maritime Institute", "Bataan Christian School", "Sabatan Elementary School"],
+    hospitals: ["Bataan General Hospital and Medical Center", "Centro Medico De Santismo Rosario Inc.", "Bataan Doctors Hospital", "St. Michael Medical Center"],
+    leisure: ["Bataan Tourism Park", "The Plaza Hotel City", "La Vista Balanga Inland Resort", "Bataan World War II Museum", "Balanga Wetland and Nature Park"],
+    industrial: []
+  },
+  {
+    name: "Gapan", region: "Luzon", province: "Nueva Ecija",
+    address: "Gapan, Nueva Ecija",
+    travel: ["Via NLEX"],
+    gateways: ["North Luzon Expressway (NLEX)"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
+    landmarks: [], schools: [], hospitals: [], leisure: [], industrial: []
+  },
+  {
+    name: "Bacolod", region: "Visayas", province: "Negros Occidental",
+    address: "Bacolod, Negros Occidental",
+    travel: ["Via Bacolod-Silay Airport"],
+    gateways: ["Bacolod-Silay Airport", "Bacolod City Proper"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
+    landmarks: [], schools: [], hospitals: [], leisure: [], industrial: []
+  },
+  {
+    name: "Gen San", region: "Mindanao", province: "South Cotabato",
+    address: "General Santos City, South Cotabato",
+    travel: ["Via General Santos International Airport"],
+    gateways: ["General Santos International Airport", "General Santos City Proper"],
+    amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
+    landmarks: [], schools: [], hospitals: [], leisure: [], industrial: []
+  }
 ];
 
 const grid = document.getElementById('projectGrid');
 const filterBar = document.getElementById('filterBar');
 const locationSelect = document.getElementById('location');
+const detailView = document.getElementById('detailView');
+const detailContainer = document.getElementById('detailContainer');
 
 function renderProjects(region) {
   const filtered = region === 'all' ? projects : projects.filter(p => p.region === region);
   grid.innerHTML = filtered.map(p => `
-    <div class="project-tile" data-name="${p.name}" title="Inquire about ${p.name}">
+    <div class="project-tile" data-name="${p.name}" title="View ${p.name} details">
       <div class="tile-name">${p.name}</div>
-      <div class="tile-location">${p.island}</div>
+      <div class="tile-location">${p.province}</div>
     </div>
   `).join('');
 }
 
 function populateSelect() {
   locationSelect.innerHTML = '<option value="">Select project</option>' +
-    projects.map(p => `<option value="${p.name} (${p.island})">${p.name} – ${p.island}</option>`).join('');
+    projects.map(p => `<option value="${p.name}">${p.name} – ${p.province}</option>`).join('');
 }
 
 renderProjects('all');
@@ -387,18 +597,91 @@ filterBar.addEventListener('click', (e) => {
   renderProjects(e.target.dataset.region);
 });
 
-// Click tile -> auto-select form + scroll
+// Click tile -> open project detail page
 grid.addEventListener('click', (e) => {
   const tile = e.target.closest('.project-tile');
   if (!tile) return;
   const name = tile.dataset.name;
   const project = projects.find(p => p.name === name);
   if (!project) return;
-  const optionValue = `${project.name} (${project.island})`;
-  locationSelect.value = optionValue;
-  document.getElementById('tripping').scrollIntoView({ behavior: 'smooth' });
-  showToast(`Selected: ${project.name}, ${project.island} — fill out the form to inquire.`);
+  openDetail(project);
 });
+
+function openDetail(p) {
+  detailContainer.innerHTML = `
+    <button class="back-btn" onclick="closeDetail()">← Back to All Projects</button>
+    <div class="detail-hero">
+      <h1>${p.name}</h1>
+      <div class="detail-loc">${p.province}, ${p.region}</div>
+      <div class="detail-address">📍 ${p.address}</div>
+    </div>
+
+    <div class="detail-section">
+      <h3>Conceptive Amenities Brought to Life</h3>
+      <div class="amenity-grid">
+        ${p.amenities.map(a => `<div class="amenity-item">${a}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h3>Stay Connected to Life's Essentials</h3>
+      <ul>
+        <li><strong>Address:</strong> ${p.address}</li>
+        ${p.gateways.length ? `<li><strong>Main Gateways:</strong> ${p.gateways.join(', ')}</li>` : ''}
+        ${p.travel.length ? `<li><strong>Travel Times:</strong> ${p.travel.join(' • ')}</li>` : ''}
+      </ul>
+    </div>
+
+    ${p.landmarks.length ? `
+    <div class="detail-section">
+      <h3>Common Landmarks</h3>
+      <ul>${p.landmarks.map(x => `<li>${x}</li>`).join('')}</ul>
+    </div>` : ''}
+
+    ${p.schools.length ? `
+    <div class="detail-section">
+      <h3>Schools</h3>
+      <ul>${p.schools.map(x => `<li>${x}</li>`).join('')}</ul>
+    </div>` : ''}
+
+    ${p.hospitals.length ? `
+    <div class="detail-section">
+      <h3>Hospitals</h3>
+      <ul>${p.hospitals.map(x => `<li>${x}</li>`).join('')}</ul>
+    </div>` : ''}
+
+    ${p.leisure.length ? `
+    <div class="detail-section">
+      <h3>Leisure Parks</h3>
+      <ul>${p.leisure.map(x => `<li>${x}</li>`).join('')}</ul>
+    </div>` : ''}
+
+    ${p.industrial.length ? `
+    <div class="detail-section">
+      <h3>Industrial Centers</h3>
+      <ul>${p.industrial.map(x => `<li>${x}</li>`).join('')}</ul>
+    </div>` : ''}
+
+    <div class="detail-cta">
+      <button class="btn" onclick="inquireFromDetail('${p.name}')">Book a Tripping / Inquire</button>
+      <a href="https://www.phirstparkhomes.com/projects/${p.name.toLowerCase().replace(/\s+/g, '-')}/" target="_blank" class="btn" style="background:var(--surface);color:var(--primary);border:1.5px solid var(--primary);">Official Page</a>
+    </div>
+  `;
+  detailView.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDetail() {
+  detailView.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function inquireFromDetail(name) {
+  closeDetail();
+  // Do NOT force selection; just scroll to form and highlight
+  document.getElementById('tripping').scrollIntoView({ behavior: 'smooth' });
+  showToast(`Ready to inquire about ${name}. Please select it in the dropdown below.`);
+}
 
 // Dark mode
 const themeToggle = document.getElementById('themeToggle');
