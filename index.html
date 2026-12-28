@@ -8,28 +8,29 @@
 <title>Phrist Home Journey | Find Your PHirst Home</title>
 <style>
   :root {
-    --bg: #FCF8F8;
-    --surface: #FBEFEF;
-    --surface-alt: #F9DFDF;
-    --accent: #F5AFAF;
-    --text: #3a2a2a;
-    --text-muted: #7a6565;
-    --border: #e8d5d5;
-    --primary: #b56565;
-    --primary-dark: #8f4a4a;
-    --shadow: 0 4px 16px rgba(140, 80, 80, 0.10);
+    /* 🎨 NEW GREEN PALETTE from Color Hunt */
+    --bg: #DCEFC4;           /* light green background */
+    --surface: #F2F8EA;      /* softer surface */
+    --surface-alt: #C8E5B0;  /* alt green */
+    --accent: #93D486;       /* soft green accent */
+    --primary: #64B37C;      /* medium green */
+    --primary-dark: #457A4C; /* deep green */
+    --text: #1f3323;         /* dark green-black text */
+    --text-muted: #4a6b4f;   /* muted green text */
+    --border: #b8d9a8;       /* light green border */
+    --shadow: 0 4px 16px rgba(69, 122, 76, 0.15);
   }
   [data-theme="dark"] {
-    --bg: #1a1414;
-    --surface: #241c1c;
-    --surface-alt: #2e2222;
-    --accent: #F5AFAF;
-    --text: #f5e8e8;
-    --text-muted: #b8a0a0;
-    --border: #3a2c2c;
-    --primary: #e08a8a;
-    --primary-dark: #c97070;
-    --shadow: 0 4px 16px rgba(0,0,0,0.45);
+    --bg: #1a2a1e;
+    --surface: #223528;
+    --surface-alt: #2c4232;
+    --accent: #93D486;
+    --primary: #64B37C;
+    --primary-dark: #93D486;
+    --text: #e8f4e0;
+    --text-muted: #a8c4a0;
+    --border: #34503a;
+    --shadow: 0 4px 16px rgba(0,0,0,0.5);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -52,7 +53,7 @@
     transition: background 0.3s, border-color 0.3s;
   }
   .logo {
-    font-weight: 700; font-size: 1.25rem; color: var(--primary);
+    font-weight: 700; font-size: 1.25rem; color: var(--primary-dark);
     text-decoration: none;
   }
   .logo span { color: var(--accent); }
@@ -62,9 +63,9 @@
     padding: 0.25rem 0; border-bottom: 2px solid transparent;
     transition: border-color 0.2s, color 0.2s;
   }
-  nav a:hover { border-bottom-color: var(--primary); color: var(--primary); }
+  nav a:hover { border-bottom-color: var(--primary); color: var(--primary-dark); }
   .fb-link {
-    background: var(--primary); color: #fff !important;
+    background: var(--primary-dark); color: #fff !important;
     padding: 0.4rem 0.9rem !important; border-radius: 6px;
     border-bottom: none !important; font-weight: 500;
   }
@@ -91,9 +92,9 @@
     padding: 4.5rem 1.5rem;
   }
   .hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 0.75rem; letter-spacing: -0.5px; color: var(--primary-dark); }
-  .hero p { font-size: clamp(1rem, 2vw, 1.15rem); opacity: 0.85; max-width: 620px; margin: 0 auto 1.75rem; }
+  .hero p { font-size: clamp(1rem, 2vw, 1.15rem); opacity: 0.9; max-width: 620px; margin: 0 auto 1.75rem; }
   .btn {
-    display: inline-block; background: var(--primary); color: #fff;
+    display: inline-block; background: var(--primary-dark); color: #fff;
     padding: 0.8rem 2.2rem; border-radius: 8px; text-decoration: none;
     font-weight: 600; transition: transform 0.15s, box-shadow 0.15s;
     box-shadow: 0 4px 14px rgba(0,0,0,0.15); border: none; cursor: pointer;
@@ -109,24 +110,27 @@
     padding-left: 0.75rem;
   }
 
-  /* Centered tripping */
+  /* Centered tripping — remove side line */
   #tripping { text-align: center; }
+  #tripping h2 {
+    border-left: none; /* 🚫 tinanggal ang linya sa gilid */
+    padding-left: 0;
+    text-align: center;
+  }
   #tripping .tripping-form { margin: 0 auto; text-align: left; }
 
-  /* Filter bar */
+  /* Filter bar — aligned with grid */
   .filter-bar {
     display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.75rem;
-    position: sticky; top: 65px; z-index: 50;
-    background: var(--bg); padding: 0.75rem 0;
-    transition: background 0.3s;
+    background: transparent; padding: 0;
   }
   .filter-btn {
-    padding: 0.5rem 1.15rem; border: 1.5px solid var(--primary);
-    background: var(--surface); color: var(--primary); border-radius: 20px;
+    padding: 0.5rem 1.15rem; border: 1.5px solid var(--primary-dark);
+    background: var(--surface); color: var(--primary-dark); border-radius: 20px;
     cursor: pointer; font-size: 0.9rem; font-weight: 500;
     transition: all 0.2s;
   }
-  .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #fff; }
+  .filter-btn.active, .filter-btn:hover { background: var(--primary-dark); color: #fff; }
 
   /* Project Grid */
   .project-grid {
@@ -147,7 +151,7 @@
   }
   .project-tile:hover {
     transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 10px 28px rgba(140, 80, 80, 0.28);
+    box-shadow: 0 10px 28px rgba(69, 122, 76, 0.35);
     border-color: var(--accent);
   }
   .project-tile::before {
@@ -156,7 +160,7 @@
     transition: background 0.3s;
   }
   .project-tile:hover::before {
-    background: linear-gradient(180deg, rgba(181,101,101,0.25) 0%, rgba(143,74,74,0.75) 100%);
+    background: linear-gradient(180deg, rgba(69,122,76,0.25) 0%, rgba(69,122,76,0.75) 100%);
   }
   .tile-name {
     position: relative; z-index: 2; color: #fff;
@@ -198,7 +202,7 @@
     cursor: pointer; font-size: 0.9rem; font-weight: 500;
     margin-bottom: 1.5rem; transition: all 0.2s;
   }
-  .back-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .back-btn:hover { border-color: var(--primary-dark); color: var(--primary-dark); }
   .detail-hero {
     background: linear-gradient(135deg, var(--primary-dark), var(--primary));
     color: #fff; border-radius: 12px; padding: 2.5rem 2rem;
@@ -226,14 +230,9 @@
   }
   .bulletin-section ul li:last-child { border-bottom: none; }
   .bulletin-section p { font-size: 0.95rem; color: var(--text-muted); padding: 0.3rem 0; }
-  .amenity-list {
-    display: flex; flex-wrap: wrap; gap: 0.5rem;
-  }
-  .amenity-list span {
-    font-size: 0.88rem; color: var(--text);
-    padding: 0.25rem 0; margin-right: 0.75rem;
-  }
-  .amenity-list span::before { content: '• '; color: var(--accent); font-weight: 700; }
+  .amenity-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .amenity-list span { font-size: 0.88rem; color: var(--text); padding: 0.25rem 0; margin-right: 0.75rem; }
+  .amenity-list span::before { content: '• '; color: var(--primary); font-weight: 700; }
 
   /* Google Map */
   .map-wrap {
@@ -248,12 +247,31 @@
     display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
   }
 
+  /* Project Picture Gallery — 📸 USER WILL INSERT PHOTOS HERE */
+  .project-gallery {
+    margin: 1rem 0 1.5rem;
+  }
+  .project-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+  }
+  .project-gallery-grid img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
   /* Tripping form */
   .tripping-form {
     background: var(--surface); border-radius: 12px;
     border: 1px solid var(--border); padding: 1.75rem;
     max-width: 580px; box-shadow: var(--shadow);
     transition: background 0.3s, border-color 0.3s;
+    width: 100%;
   }
   .form-group { margin-bottom: 1rem; }
   .form-group label {
@@ -266,17 +284,22 @@
     font-size: 1rem; font-family: inherit;
     background: var(--bg); color: var(--text);
     transition: border-color 0.2s, background 0.3s;
+    box-sizing: border-box;
+  }
+  .form-group textarea {
+    resize: none; /* 🚫 tinanggal ang resize para pantay */
+    min-height: 100px;
   }
   .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-    outline: none; border-color: var(--primary);
+    outline: none; border-color: var(--primary-dark);
   }
   .form-submit {
-    background: var(--primary); color: #fff; border: none;
+    background: var(--primary-dark); color: #fff; border: none;
     padding: 0.85rem 2rem; border-radius: 8px;
     font-size: 1rem; font-weight: 600; cursor: pointer;
     width: 100%; transition: background 0.2s, transform 0.15s;
   }
-  .form-submit:hover { background: var(--primary-dark); transform: translateY(-1px); }
+  .form-submit:hover { background: var(--primary); transform: translateY(-1px); }
   .form-submit:disabled { opacity: 0.6; cursor: not-allowed; }
   .form-status { margin-top: 0.75rem; font-size: 0.9rem; text-align: center; }
 
@@ -284,7 +307,7 @@
   .contact-info { display: flex; flex-wrap: wrap; gap: 2rem; }
   .contact-item { font-size: 0.95rem; }
   .contact-item strong { color: var(--primary-dark); }
-  .contact-item a { color: var(--primary); }
+  .contact-item a { color: var(--primary-dark); }
 
   /* Footer */
   footer {
@@ -299,7 +322,7 @@
   /* Toast */
   .toast {
     position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(100px);
-    background: var(--primary); color: #fff;
+    background: var(--primary-dark); color: #fff;
     padding: 0.85rem 1.5rem; border-radius: 10px;
     font-size: 0.9rem; font-weight: 500;
     box-shadow: 0 8px 24px rgba(0,0,0,0.3);
@@ -309,11 +332,11 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  /* Terms Modal */
+  /* Privacy/Terms Modal */
   #termsModal {
     display: none;
     position: fixed; inset: 0; z-index: 2000;
-    background: rgba(30, 20, 20, 0.75);
+    background: rgba(20, 40, 25, 0.8);
     align-items: center; justify-content: center;
     padding: 1rem;
   }
@@ -328,20 +351,16 @@
     box-shadow: 0 20px 60px rgba(0,0,0,0.4);
     animation: slideUp 0.3s ease;
   }
-  .terms-box h2 {
-    color: var(--primary-dark); font-size: 1.3rem; margin-bottom: 0.75rem;
-  }
-  .terms-box p, .terms-box li {
-    font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;
-  }
+  .terms-box h2 { color: var(--primary-dark); font-size: 1.3rem; margin-bottom: 0.75rem; }
+  .terms-box p, .terms-box li { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem; }
   .terms-box ul { padding-left: 1.2rem; margin-bottom: 0.75rem; }
   .terms-accept {
-    background: var(--primary); color: #fff; border: none;
+    background: var(--primary-dark); color: #fff; border: none;
     padding: 0.75rem 1.5rem; border-radius: 8px;
     font-size: 1rem; font-weight: 600; cursor: pointer;
     width: 100%; margin-top: 0.75rem;
   }
-  .terms-accept:hover { background: var(--primary-dark); }
+  .terms-accept:hover { background: var(--primary); }
 </style>
 </head>
 <body>
@@ -433,11 +452,11 @@
   <div class="detail-container" id="detailContainer"></div>
 </div>
 
-<!-- Terms Modal -->
+<!-- Privacy / Terms Modal — lalabas KADA pagbisita -->
 <div id="termsModal">
   <div class="terms-box">
-    <h2>Terms &amp; Conditions</h2>
-    <p>Welcome to <strong>Phrist Home Journey</strong>. By using this website, you agree to the following:</p>
+    <h2>Privacy &amp; Terms</h2>
+    <p>Welcome to <strong>Phrist Home Journey</strong>. Before you continue, please review and accept the following:</p>
     <ul>
       <li>This site is an independent property inquiry platform and is not the official website of PHirst Park Homes.</li>
       <li>All property details, prices, and computations are subject to change without prior notice.</li>
@@ -453,11 +472,22 @@
 <div class="toast" id="toast"></div>
 
 <script>
-// Complete project data
+// ============================================================
+// 📸 PROJECT DATA — DITO MO ILALAGAY ANG MGA LARAWAN
+// ============================================================
+// Para magdagdag ng pictures sa bawat project:
+// 1. I-upload ang mga pictures sa GitHub repo mo (halimbawa sa folder na "images/")
+// 2. Sa bawat project object sa ibaba, idagdag ang property na "images: [...]"
+//    Halimbawa:
+//      images: ["images/tanza-1.jpg", "images/tanza-2.jpg", "images/tanza-3.jpg"]
+// 3. Kung wala pang images, iwanan lang na walang "images" property o empty array: []
+// ============================================================
+
 const projects = [
   {
     name: "Tanza", region: "Luzon", province: "Cavite",
     address: "Governor's Drive, Brgy. Tanauan, Tanza, Cavite",
+    images: [], // 📸 ILAGAY DITO: ["images/tanza-1.jpg", "images/tanza-2.jpg"]
     travel: ["From Makati: 1hr 30mins", "From Manila: 1hr 40mins"],
     gateways: ["Cavite Expressway (CAVITEX)", "South Luzon Expressway (SLEX)", "Aguinaldo Highway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Play Pen", "Playground", "Bark Park", "Foot Reflexology", "Outdoor Gym", "Linear Park", "WiFi Nodes"],
@@ -470,6 +500,7 @@ const projects = [
   {
     name: "Gen Tri", region: "Luzon", province: "Cavite",
     address: "General Trias, Cavite",
+    images: [], // 📸 ILAGAY DITO
     travel: ["From Makati: approx. 1hr 20mins", "From Manila: approx. 1hr 30mins"],
     gateways: ["Cavite Expressway (CAVITEX)", "South Luzon Expressway (SLEX)", "Aguinaldo Highway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Play Pen"],
@@ -479,6 +510,7 @@ const projects = [
   {
     name: "Calamba", region: "Luzon", province: "Laguna",
     address: "Brgy. Palo Alto, Calamba, Laguna",
+    images: [], // 📸 ILAGAY DITO
     travel: ["From Makati: 1hr", "From Manila: 1hr 14mins"],
     gateways: ["South Luzon Expressway (SLEX), Canlubang Exit"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Area)", "Plug N' Surf WiFi Area", "PHirst Stop", "Little Worm Climber", "Butterfly Net", "Adult Fitness Station", "Wellness Camp"],
@@ -491,6 +523,7 @@ const projects = [
   {
     name: "Naic", region: "Luzon", province: "Cavite",
     address: "Governor's Drive, Brgy. Halang, Sabang and San Roque, Naic, Cavite",
+    images: [], // 📸 ILAGAY DITO
     travel: ["From Makati: 1hr 30mins", "From Manila: 1hr 40mins"],
     gateways: ["Cavite Expressway (CAVITEX)", "South Luzon Expressway (SLEX)", "Aguinaldo Highway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Play Pen", "Playground", "Bark Park", "Foot Reflexology", "Outdoor Gym", "Linear Park", "WiFi Nodes"],
@@ -503,6 +536,7 @@ const projects = [
   {
     name: "Calamba West", region: "Luzon", province: "Laguna",
     address: "Calamba West, Laguna",
+    images: [], // 📸 ILAGAY DITO
     travel: ["Via SLEX"],
     gateways: ["South Luzon Expressway (SLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -511,6 +545,7 @@ const projects = [
   {
     name: "San Pablo", region: "Luzon", province: "Laguna",
     address: "San Pablo, Laguna",
+    images: [], // 📸 ILAGAY DITO
     travel: ["Via SLEX"],
     gateways: ["South Luzon Expressway (SLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -519,6 +554,7 @@ const projects = [
   {
     name: "San Pablo East", region: "Luzon", province: "Laguna",
     address: "San Pablo East, Laguna",
+    images: [], // 📸 ILAGAY DITO
     travel: ["Via SLEX"],
     gateways: ["South Luzon Expressway (SLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -527,6 +563,7 @@ const projects = [
   {
     name: "Tayabas", region: "Luzon", province: "Quezon",
     address: "Tayabas, Quezon",
+    images: [], // 📸 ILAGAY DITO
     travel: ["Via SLEX / Quezon"],
     gateways: ["South Luzon Expressway (SLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -535,6 +572,7 @@ const projects = [
   {
     name: "Lipa", region: "Luzon", province: "Batangas",
     address: "Lipa, Batangas",
+    images: [], // 📸 ILAGAY DITO
     travel: ["Via SLEX / STAR Tollway"],
     gateways: ["South Luzon Expressway (SLEX)", "STAR Tollway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -543,6 +581,7 @@ const projects = [
   {
     name: "The Cove at Lipa", region: "Luzon", province: "Batangas",
     address: "Lipa, Batangas",
+    images: [], // 📸 ILAGAY DITO
     travel: ["Via SLEX / STAR Tollway"],
     gateways: ["South Luzon Expressway (SLEX)", "STAR Tollway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -551,6 +590,7 @@ const projects = [
   {
     name: "Sto. Tomas", region: "Luzon", province: "Batangas",
     address: "Sto. Tomas, Batangas",
+    images: [], // 📸 ILAGAY DITO
     travel: ["Via SLEX"],
     gateways: ["South Luzon Expressway (SLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -559,6 +599,7 @@ const projects = [
   {
     name: "Pandi", region: "Luzon", province: "Bulacan",
     address: "Pandi, Bulacan",
+    images: [], // 📸 ILAGAY DITO
     travel: ["Via NLEX"],
     gateways: ["North Luzon Expressway (NLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -567,6 +608,7 @@ const projects = [
   {
     name: "Baliwag", region: "Luzon", province: "Bulacan",
     address: "Baliwag, Bulacan",
+    images: [], // 📸 ILAGAY DITO
     travel: ["Via NLEX"],
     gateways: ["North Luzon Expressway (NLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -575,6 +617,7 @@ const projects = [
   {
     name: "Batulao", region: "Luzon", province: "Batangas",
     address: "Batulao, Batangas",
+    images: [], // 📸 ILAGAY DITO
     travel: ["Via SLEX / Tagaytay"],
     gateways: ["South Luzon Expressway (SLEX)", "Tagaytay-Nasugbu Road"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -583,6 +626,7 @@ const projects = [
   {
     name: "Magalang", region: "Luzon", province: "Pampanga",
     address: "Magalang, Pampanga",
+    images: [], // 📸 ILAGAY DITO
     travel: ["From Quezon City: 2 hrs", "From Clark Airport: 30 mins"],
     gateways: ["North Luzon Expressway (NLEX) via Angeles Exit", "MacArthur Highway", "Magalang-Angeles Road"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Play Pen"],
@@ -591,6 +635,7 @@ const projects = [
   {
     name: "Magalang East", region: "Luzon", province: "Pampanga",
     address: "Brgy. Santo Rosario, Magalang, Pampanga",
+    images: [], // 📸 ILAGAY DITO
     travel: ["From Quezon City: 2 hrs", "From Clark International Airport: 30 mins"],
     gateways: ["North Luzon Expressway (NLEX) via Angeles Exit", "MacArthur Highway", "Magalang-Angeles Road"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Helicopter Slide", "Bus Monkey Bars", "Snake and Ladders", "Linear Park"],
@@ -603,6 +648,7 @@ const projects = [
   {
     name: "Balanga", region: "Luzon", province: "Bataan",
     address: "Brgy. Cupang Proper & Brgy. Cataning, Balanga City, Bataan",
+    images: [], // 📸 ILAGAY DITO
     travel: ["From Makati: 2hrs 49mins", "From Manila: 3hrs 39mins"],
     gateways: ["Bataan Provincial Highway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Panorama Patch (Outdoor Cinema)", "Pass Central (Basketball Court)", "Play Pen", "Forest Park Balance Station", "Forest Park Log Station", "Forest Park Web Station", "Cycling Lane", "Jogging Lane"],
@@ -615,6 +661,7 @@ const projects = [
   {
     name: "Gapan", region: "Luzon", province: "Nueva Ecija",
     address: "Gapan, Nueva Ecija",
+    images: [], // 📸 ILAGAY DITO
     travel: ["Via NLEX"],
     gateways: ["North Luzon Expressway (NLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -623,6 +670,7 @@ const projects = [
   {
     name: "Bacolod", region: "Visayas", province: "Negros Occidental",
     address: "Bacolod, Negros Occidental",
+    images: [], // 📸 ILAGAY DITO
     travel: ["Via Bacolod-Silay Airport"],
     gateways: ["Bacolod-Silay Airport", "Bacolod City Proper"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -631,6 +679,7 @@ const projects = [
   {
     name: "Gen San", region: "Mindanao", province: "South Cotabato",
     address: "General Santos City, South Cotabato",
+    images: [], // 📸 ILAGAY DITO
     travel: ["Via General Santos International Airport"],
     gateways: ["General Santos International Airport", "General Santos City Proper"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -669,7 +718,6 @@ filterBar.addEventListener('click', (e) => {
   renderProjects(e.target.dataset.region);
 });
 
-// Click tile -> open project detail page
 grid.addEventListener('click', (e) => {
   const tile = e.target.closest('.project-tile');
   if (!tile) return;
@@ -688,6 +736,15 @@ function openDetail(p) {
       <div class="detail-loc">${p.province}, ${p.region}</div>
       <div class="detail-address">📍 ${p.address}</div>
     </div>
+
+    <!-- 📸 PROJECT GALLERY — DITO LALABAS ANG MGA LARAWAN -->
+    ${p.images && p.images.length ? `
+    <div class="project-gallery">
+      <h3 style="color:var(--primary-dark); margin-bottom:0.75rem; border-left:3px solid var(--accent); padding-left:0.6rem;">Project Photos</h3>
+      <div class="project-gallery-grid">
+        ${p.images.map(img => `<img src="${img}" alt="${p.name} photo" loading="lazy">`).join('')}
+      </div>
+    </div>` : ''}
 
     <div class="bulletin-section">
       <h3>Conceptive Amenities Brought to Life</h3>
@@ -808,7 +865,7 @@ form.addEventListener('submit', (e) => {
   fetch(SCRIPT_URL, { method: 'POST', body: formData, mode: 'no-cors' })
     .then(() => {
       status.textContent = '✅ Inquiry submitted! We will contact you soon.';
-      status.style.color = 'var(--primary)';
+      status.style.color = 'var(--primary-dark)';
       showToast('✅ Salamat! Makikipag-ugnayan kami sa lalong madaling panahon.');
       form.reset();
     })
@@ -822,15 +879,13 @@ form.addEventListener('submit', (e) => {
     });
 });
 
-// Terms & Conditions Modal
+// Privacy/Terms Modal — LAGING lumalabas kada visit
 const termsModal = document.getElementById('termsModal');
 const termsAccept = document.getElementById('termsAccept');
-if (!localStorage.getItem('termsAccepted')) {
-  termsModal.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
+termsModal.classList.add('open');
+document.body.style.overflow = 'hidden';
+
 termsAccept.addEventListener('click', () => {
-  localStorage.setItem('termsAccepted', 'true');
   termsModal.classList.remove('open');
   document.body.style.overflow = '';
 });
