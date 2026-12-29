@@ -262,11 +262,9 @@
   }
 
   /* ============================================
-     HOUSE MODELS SHOWCASE (bagong format)
+     HOUSE MODELS SHOWCASE
      ============================================ */
-  .models-section {
-    margin: 1.5rem 0;
-  }
+  .models-section { margin: 1.5rem 0; }
   .models-section > h3 {
     color: var(--primary-dark); font-size: 1.2rem; margin-bottom: 1rem;
     border-left: 4px solid var(--accent); padding-left: 0.6rem;
@@ -286,10 +284,7 @@
   .model-card.reverse { direction: rtl; }
   .model-card.reverse > * { direction: ltr; }
   @media (max-width: 768px) {
-    .model-card, .model-card.reverse {
-      grid-template-columns: 1fr;
-      direction: ltr;
-    }
+    .model-card, .model-card.reverse { grid-template-columns: 1fr; direction: ltr; }
   }
   .model-info h4 {
     font-size: 1.4rem; color: var(--primary-dark);
@@ -307,7 +302,11 @@
     text-align: center; min-width: 60px;
   }
   .spec-icon {
-    font-size: 1.3rem; display: block; margin-bottom: 0.15rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 0.25rem; color: var(--primary-dark);
+  }
+  .spec-icon svg {
+    width: 22px; height: 22px;
   }
   .spec-value {
     font-size: 0.82rem; font-weight: 700; color: var(--text);
@@ -322,7 +321,9 @@
     padding: 0.65rem 1.4rem; border-radius: 8px;
     font-size: 0.9rem; font-weight: 600; cursor: pointer;
     transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 0.4rem;
   }
+  .model-quote-btn svg { width: 16px; height: 16px; }
   .model-quote-btn:hover { background: var(--primary); transform: translateY(-1px); }
 
   /* Carousel */
@@ -607,28 +608,11 @@
 // ============================================================
 // 📸 PROJECT DATA
 // ============================================================
-// Para magdagdag ng pictures ng HOUSE MODELS:
-// Sa loob ng bawat project, idagdag ang "models" array:
-//   models: [
-//     {
-//       name: "Amani End",
-//       description: "Do you love having a spacious garden? ...",
-//       images: ["images/gen-tri-amani-end-1.jpg", "images/gen-tri-amani-end-2.jpg"],
-//       lotArea: "55 sqm",
-//       floorArea: "36 sqm",
-//       bathroom: "1",
-//       bedrooms: "2",
-//       carport: "1"
-//     }
-//   ]
-// ============================================================
-
 const projects = [
   {
     name: "Tanza", region: "Luzon", province: "Cavite",
     address: "Governor's Drive, Brgy. Tanauan, Tanza, Cavite",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["From Makati: 1hr 30mins", "From Manila: 1hr 40mins"],
     gateways: ["Cavite Expressway (CAVITEX)", "South Luzon Expressway (SLEX)", "Aguinaldo Highway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Play Pen", "Playground", "Bark Park", "Foot Reflexology", "Outdoor Gym", "Linear Park", "WiFi Nodes"],
@@ -646,22 +630,14 @@ const projects = [
       {
         name: "Amani End",
         description: "Do you love having a spacious garden? If so, the Amani End Unit is perfect for you. What sets this property apart is its prime corner location, giving you more outdoor space compared to the other units.",
-        images: [], // 📸 ILAGAY DITO: ["images/gen-tri-amani-end-1.jpg", ...]
-        lotArea: "55 sqm",
-        floorArea: "36 sqm",
-        bathroom: "1",
-        bedrooms: "2",
-        carport: "1"
+        images: [],
+        lotArea: "55 sqm", floorArea: "36 sqm", bathroom: "1", bedrooms: "2", carport: "1"
       },
       {
         name: "Amani Inner",
         description: "In the middle of the townhouse cluster stands the Amani Inner. This unit has a slightly smaller lot area compared to the Amani End, but it still features a small garden space for you to enjoy.",
-        images: [], // 📸 ILAGAY DITO
-        lotArea: "40 sqm",
-        floorArea: "36 sqm",
-        bathroom: "1",
-        bedrooms: "2",
-        carport: "1"
+        images: [],
+        lotArea: "40 sqm", floorArea: "36 sqm", bathroom: "1", bedrooms: "2", carport: "1"
       }
     ],
     travel: ["1 hour 10 minutes from Makati", "1 hour 26 minutes from Manila"],
@@ -679,8 +655,7 @@ const projects = [
   {
     name: "Gen Tri", region: "Luzon", province: "Cavite",
     address: "General Trias, Cavite",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["From Makati: approx. 1hr 20mins", "From Manila: approx. 1hr 30mins"],
     gateways: ["Cavite Expressway (CAVITEX)", "South Luzon Expressway (SLEX)", "Aguinaldo Highway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Play Pen"],
@@ -690,8 +665,7 @@ const projects = [
   {
     name: "Calamba", region: "Luzon", province: "Laguna",
     address: "Brgy. Palo Alto, Calamba, Laguna",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["From Makati: 1hr", "From Manila: 1hr 14mins"],
     gateways: ["South Luzon Expressway (SLEX), Canlubang Exit"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Area)", "Plug N' Surf WiFi Area", "PHirst Stop", "Little Worm Climber", "Butterfly Net", "Adult Fitness Station", "Wellness Camp"],
@@ -704,8 +678,7 @@ const projects = [
   {
     name: "Naic", region: "Luzon", province: "Cavite",
     address: "Governor's Drive, Brgy. Halang, Sabang and San Roque, Naic, Cavite",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["From Makati: 1hr 30mins", "From Manila: 1hr 40mins"],
     gateways: ["Cavite Expressway (CAVITEX)", "South Luzon Expressway (SLEX)", "Aguinaldo Highway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Play Pen", "Playground", "Bark Park", "Foot Reflexology", "Outdoor Gym", "Linear Park", "WiFi Nodes"],
@@ -718,8 +691,7 @@ const projects = [
   {
     name: "Calamba West", region: "Luzon", province: "Laguna",
     address: "Calamba West, Laguna",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["Via SLEX"],
     gateways: ["South Luzon Expressway (SLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -728,8 +700,7 @@ const projects = [
   {
     name: "San Pablo", region: "Luzon", province: "Laguna",
     address: "San Pablo, Laguna",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["Via SLEX"],
     gateways: ["South Luzon Expressway (SLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -738,8 +709,7 @@ const projects = [
   {
     name: "San Pablo East", region: "Luzon", province: "Laguna",
     address: "San Pablo East, Laguna",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["Via SLEX"],
     gateways: ["South Luzon Expressway (SLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -748,8 +718,7 @@ const projects = [
   {
     name: "Tayabas", region: "Luzon", province: "Quezon",
     address: "Tayabas, Quezon",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["Via SLEX / Quezon"],
     gateways: ["South Luzon Expressway (SLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -758,8 +727,7 @@ const projects = [
   {
     name: "Lipa", region: "Luzon", province: "Batangas",
     address: "Lipa, Batangas",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["Via SLEX / STAR Tollway"],
     gateways: ["South Luzon Expressway (SLEX)", "STAR Tollway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -768,8 +736,7 @@ const projects = [
   {
     name: "The Cove at Lipa", region: "Luzon", province: "Batangas",
     address: "Lipa, Batangas",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["Via SLEX / STAR Tollway"],
     gateways: ["South Luzon Expressway (SLEX)", "STAR Tollway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -778,8 +745,7 @@ const projects = [
   {
     name: "Sto. Tomas", region: "Luzon", province: "Batangas",
     address: "Sto. Tomas, Batangas",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["Via SLEX"],
     gateways: ["South Luzon Expressway (SLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -788,8 +754,7 @@ const projects = [
   {
     name: "Pandi", region: "Luzon", province: "Bulacan",
     address: "Pandi, Bulacan",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["Via NLEX"],
     gateways: ["North Luzon Expressway (NLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -798,8 +763,7 @@ const projects = [
   {
     name: "Baliwag", region: "Luzon", province: "Bulacan",
     address: "Baliwag, Bulacan",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["Via NLEX"],
     gateways: ["North Luzon Expressway (NLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -808,8 +772,7 @@ const projects = [
   {
     name: "Batulao", region: "Luzon", province: "Batangas",
     address: "Batulao, Batangas",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["Via SLEX / Tagaytay"],
     gateways: ["South Luzon Expressway (SLEX)", "Tagaytay-Nasugbu Road"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -818,8 +781,7 @@ const projects = [
   {
     name: "Magalang", region: "Luzon", province: "Pampanga",
     address: "Magalang, Pampanga",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["From Quezon City: 2 hrs", "From Clark Airport: 30 mins"],
     gateways: ["North Luzon Expressway (NLEX) via Angeles Exit", "MacArthur Highway", "Magalang-Angeles Road"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Play Pen"],
@@ -828,8 +790,7 @@ const projects = [
   {
     name: "Magalang East", region: "Luzon", province: "Pampanga",
     address: "Brgy. Santo Rosario, Magalang, Pampanga",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["From Quezon City: 2 hrs", "From Clark International Airport: 30 mins"],
     gateways: ["North Luzon Expressway (NLEX) via Angeles Exit", "MacArthur Highway", "Magalang-Angeles Road"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Helicopter Slide", "Bus Monkey Bars", "Snake and Ladders", "Linear Park"],
@@ -842,8 +803,7 @@ const projects = [
   {
     name: "Balanga", region: "Luzon", province: "Bataan",
     address: "Brgy. Cupang Proper & Brgy. Cataning, Balanga City, Bataan",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["From Makati: 2hrs 49mins", "From Manila: 3hrs 39mins"],
     gateways: ["Bataan Provincial Highway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Panorama Patch (Outdoor Cinema)", "Pass Central (Basketball Court)", "Play Pen", "Forest Park Balance Station", "Forest Park Log Station", "Forest Park Web Station", "Cycling Lane", "Jogging Lane"],
@@ -856,8 +816,7 @@ const projects = [
   {
     name: "Gapan", region: "Luzon", province: "Nueva Ecija",
     address: "Gapan, Nueva Ecija",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["Via NLEX"],
     gateways: ["North Luzon Expressway (NLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -866,8 +825,7 @@ const projects = [
   {
     name: "Bacolod", region: "Visayas", province: "Negros Occidental",
     address: "Bacolod, Negros Occidental",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["Via Bacolod-Silay Airport"],
     gateways: ["Bacolod-Silay Airport", "Bacolod City Proper"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -876,8 +834,7 @@ const projects = [
   {
     name: "Gen San", region: "Mindanao", province: "South Cotabato",
     address: "General Santos City, South Cotabato",
-    images: [],
-    models: [],
+    images: [], models: [],
     travel: ["Via General Santos International Airport"],
     gateways: ["General Santos International Airport", "General Santos City Proper"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -931,11 +888,8 @@ function renderModelCards(models, projectName) {
     <div class="models-section">
       <h3>House Models</h3>
       ${models.map((m, idx) => {
-        const imgs = (m.images && m.images.length)
-          ? m.images
-          : [];
+        const imgs = (m.images && m.images.length) ? m.images : [];
         const carouselId = `carousel-${projectName.replace(/\s+/g, '-')}-${idx}`;
-        const slideCount = Math.max(imgs.length, 1);
         return `
         <div class="model-card ${idx % 2 === 1 ? 'reverse' : ''}">
           <div class="model-info">
@@ -943,33 +897,44 @@ function renderModelCards(models, projectName) {
             <p>${m.description}</p>
             <div class="model-specs">
               <div class="spec-item">
-                <span class="spec-icon">📐</span>
+                <span class="spec-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-drafting-compass preview-icon"><path d="m12.99 6.74 1.93 3.44"/><path d="M19.136 12a10 10 0 0 1-14.271 0"/><path d="m21 21-2.16-3.84"/><path d="m3 21 8.02-14.26"/><circle cx="12" cy="5" r="2"/></svg>
+                </span>
                 <span class="spec-value">${m.lotArea}</span>
                 <span class="spec-label">Lot Area</span>
               </div>
               <div class="spec-item">
-                <span class="spec-icon">🏠</span>
+                <span class="spec-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house-plus-center preview-icon"><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6"/><path d="M9 13h6"/></svg>
+                </span>
                 <span class="spec-value">${m.floorArea}</span>
                 <span class="spec-label">Floor Area</span>
               </div>
               <div class="spec-item">
-                <span class="spec-icon">🚿</span>
+                <span class="spec-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shower-head preview-icon"><path d="m4 4 2.5 2.5"/><path d="M13.5 6.5a4.95 4.95 0 0 0-7 7"/><path d="M15 5 5 15"/><path d="M14 17v.01"/><path d="M10 16v.01"/><path d="M13 13v.01"/><path d="M16 10v.01"/><path d="M11 20v.01"/><path d="M17 14v.01"/><path d="M20 11v.01"/></svg>
+                </span>
                 <span class="spec-value">${m.bathroom}</span>
                 <span class="spec-label">Bathroom</span>
               </div>
               <div class="spec-item">
-                <span class="spec-icon">🛏️</span>
+                <span class="spec-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bed preview-icon"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+                </span>
                 <span class="spec-value">${m.bedrooms}</span>
                 <span class="spec-label">Bedrooms</span>
               </div>
               <div class="spec-item">
-                <span class="spec-icon">🚗</span>
+                <span class="spec-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-car preview-icon"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                </span>
                 <span class="spec-value">${m.carport}</span>
                 <span class="spec-label">Carport</span>
               </div>
             </div>
             <button class="model-quote-btn" onclick="inquireModel('${projectName}')">
-              👁️ Request for Quote
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-pen-line preview-icon"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/><path d="M8 18h1"/></svg>
+              Request for Quote
             </button>
           </div>
           <div class="model-carousel" id="${carouselId}" data-index="0">
