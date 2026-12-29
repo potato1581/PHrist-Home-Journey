@@ -8,16 +8,15 @@
 <title>Phrist Home Journey | Find Your PHirst Home</title>
 <style>
   :root {
-    /* 🎨 NEW GREEN PALETTE from Color Hunt */
-    --bg: #DCEFC4;           /* light green background */
-    --surface: #F2F8EA;      /* softer surface */
-    --surface-alt: #C8E5B0;  /* alt green */
-    --accent: #93D486;       /* soft green accent */
-    --primary: #64B37C;      /* medium green */
-    --primary-dark: #457A4C; /* deep green */
-    --text: #1f3323;         /* dark green-black text */
-    --text-muted: #4a6b4f;   /* muted green text */
-    --border: #b8d9a8;       /* light green border */
+    --bg: #DCEFC4;
+    --surface: #F2F8EA;
+    --surface-alt: #C8E5B0;
+    --accent: #93D486;
+    --primary: #64B37C;
+    --primary-dark: #457A4C;
+    --text: #1f3323;
+    --text-muted: #4a6b4f;
+    --border: #b8d9a8;
     --shadow: 0 4px 16px rgba(69, 122, 76, 0.15);
   }
   [data-theme="dark"] {
@@ -53,10 +52,17 @@
     transition: background 0.3s, border-color 0.3s;
   }
   .logo {
-    font-weight: 700; font-size: 1.25rem; color: var(--primary-dark);
+    font-weight: 700; font-size: 1.15rem; color: var(--primary-dark);
     text-decoration: none;
+    display: flex; align-items: center; gap: 0.6rem;
   }
-  .logo span { color: var(--accent); }
+  .logo-img {
+    height: 42px;
+    width: auto;
+    border-radius: 6px;
+    object-fit: contain;
+  }
+  .logo span { color: var(--primary-dark); }
   nav { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
   nav a {
     text-decoration: none; color: var(--text); font-size: 0.95rem;
@@ -83,6 +89,8 @@
     nav { display: none; width: 100%; flex-direction: column; gap: 0.75rem; padding: 1rem 0; }
     nav.open { display: flex; }
     .menu-toggle { display: block; }
+    .logo-img { height: 34px; }
+    .logo { font-size: 1rem; }
   }
 
   /* Hero */
@@ -110,16 +118,12 @@
     padding-left: 0.75rem;
   }
 
-  /* Centered tripping — remove side line */
+  /* Centered tripping */
   #tripping { text-align: center; }
-  #tripping h2 {
-    border-left: none; /* 🚫 tinanggal ang linya sa gilid */
-    padding-left: 0;
-    text-align: center;
-  }
+  #tripping h2 { border-left: none; padding-left: 0; text-align: center; }
   #tripping .tripping-form { margin: 0 auto; text-align: left; }
 
-  /* Filter bar — aligned with grid */
+  /* Filter bar */
   .filter-bar {
     display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.75rem;
     background: transparent; padding: 0;
@@ -137,7 +141,9 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 1rem;
+    transition: opacity 0.4s ease;
   }
+  .project-grid.hidden { opacity: 0; pointer-events: none; }
   @media (max-width: 600px) {
     .project-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
   }
@@ -182,18 +188,25 @@
     .tile-location { font-size: 0.68rem; }
   }
 
-  /* Project Detail View */
+  /* Project Detail View — with smooth exit */
   #detailView {
     display: none;
     position: fixed; inset: 0; z-index: 200;
     background: var(--bg); overflow-y: auto;
     padding: 1.5rem;
-    animation: slideUp 0.3s ease;
+    animation: slideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
   #detailView.open { display: block; }
+  #detailView.closing {
+    animation: slideDown 0.3s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+  }
   @keyframes slideUp {
-    from { opacity: 0; transform: translateY(30px); }
+    from { opacity: 0; transform: translateY(40px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideDown {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(40px); }
   }
   .detail-container { max-width: 900px; margin: 0 auto; }
   .back-btn {
@@ -212,7 +225,7 @@
   .detail-hero .detail-loc { opacity: 0.9; font-size: 1rem; }
   .detail-hero .detail-address { margin-top: 0.75rem; font-size: 0.9rem; opacity: 0.85; }
 
-  /* Bulletin style (no boxes) */
+  /* Bulletin style */
   .bulletin-section {
     margin-bottom: 1.5rem;
     padding-bottom: 1rem;
@@ -247,21 +260,16 @@
     display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
   }
 
-  /* Project Picture Gallery — 📸 USER WILL INSERT PHOTOS HERE */
-  .project-gallery {
-    margin: 1rem 0 1.5rem;
-  }
+  /* Project Gallery */
+  .project-gallery { margin: 1rem 0 1.5rem; }
   .project-gallery-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 0.75rem;
   }
   .project-gallery-grid img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 10px;
-    border: 1px solid var(--border);
+    width: 100%; height: 180px; object-fit: cover;
+    border-radius: 10px; border: 1px solid var(--border);
     box-shadow: var(--shadow);
   }
 
@@ -286,10 +294,7 @@
     transition: border-color 0.2s, background 0.3s;
     box-sizing: border-box;
   }
-  .form-group textarea {
-    resize: none; /* 🚫 tinanggal ang resize para pantay */
-    min-height: 100px;
-  }
+  .form-group textarea { resize: none; min-height: 90px; }
   .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
     outline: none; border-color: var(--primary-dark);
   }
@@ -349,7 +354,7 @@
     max-height: 85vh; overflow-y: auto;
     padding: 1.75rem;
     box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-    animation: slideUp 0.3s ease;
+    animation: slideUp 0.35s ease;
   }
   .terms-box h2 { color: var(--primary-dark); font-size: 1.3rem; margin-bottom: 0.75rem; }
   .terms-box p, .terms-box li { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem; }
@@ -366,7 +371,11 @@
 <body>
 
 <header>
-  <a href="#" class="logo">Phrist <span>Home Journey</span></a>
+  <!-- 🖼️ LOGO — Naka-set na sa "logo PH.png" base sa upload mo sa GitHub -->
+  <a href="#" class="logo">
+    <img src="logo PH.png" alt="Phrist Home Journey Logo" class="logo-img">
+    <span>Phrist Home Journey</span>
+  </a>
   <div class="header-actions">
     <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
   </div>
@@ -375,6 +384,7 @@
     <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
     <a href="#tripping">Book Tripping</a>
     <a href="#contact">Contact Us</a>
+    <!-- 🔗 FACEBOOK LINK — PALITAN ANG URL NA ITO NG TOTOONG FB PAGE MO -->
     <a href="https://www.facebook.com/PhristHomeJourney" target="_blank" class="fb-link">Facebook Page</a>
   </nav>
 </header>
@@ -410,18 +420,30 @@
       <input type="text" id="name" name="Name" required>
     </div>
     <div class="form-group">
-      <label for="email">Email *</label>
-      <input type="email" id="email" name="Email" required>
+      <label for="phone">Contact Number *</label>
+      <input type="tel" id="phone" name="Phone" required>
     </div>
     <div class="form-group">
-      <label for="phone">Phone Number *</label>
-      <input type="tel" id="phone" name="Phone" required>
+      <label for="email">Email (Optional)</label>
+      <input type="email" id="email" name="Email">
     </div>
     <div class="form-group">
       <label for="location">Preferred Project / Location *</label>
       <select id="location" name="Location" required>
         <option value="">Select project</option>
       </select>
+    </div>
+    <div class="form-group">
+      <label for="prepareDate">Preferred Tripping Date &amp; Time *</label>
+      <input type="text" id="prepareDate" name="PrepareDate" placeholder="e.g. December 25, 2026 at 3pm" required>
+    </div>
+    <div class="form-group">
+      <label for="meetupLocation">Meetup Location *</label>
+      <input type="text" id="meetupLocation" name="MeetupLocation" placeholder="e.g. Sa tabi ng mama ko" required>
+    </div>
+    <div class="form-group">
+      <label for="source">Saan Galing? (How did you hear about us?)</label>
+      <input type="text" id="source" name="Source" placeholder="e.g. Facebook, Friend, Website">
     </div>
     <div class="form-group">
       <label for="message">Message (Optional)</label>
@@ -435,9 +457,12 @@
 <section id="contact">
   <h2>Contact Us</h2>
   <div class="contact-info">
+    <!-- 🔗 FACEBOOK LINK — PALITAN ANG URL -->
     <div class="contact-item"><strong>Facebook:</strong> <a href="https://www.facebook.com/PhristHomeJourney" target="_blank">Phrist Home Journey</a></div>
-    <div class="contact-item"><strong>Email:</strong> phristhomejourney@gmail.com</div>
-    <div class="contact-item"><strong>Mobile:</strong> +63 9XX XXX XXXX</div>
+    <!-- 📧 EMAIL — PALITAN ANG EMAIL -->
+    <div class="contact-item"><strong>Email:</strong> <a href="mailto:phristhomejourney@gmail.com">phristhomejourney@gmail.com</a></div>
+    <!-- 📱 MOBILE — PALITAN ANG NUMBER -->
+    <div class="contact-item"><strong>Mobile:</strong> <a href="tel:+639XXXXXXXXX">+63 9XX XXX XXXX</a></div>
   </div>
 </section>
 
@@ -458,7 +483,7 @@
     <h2>Privacy &amp; Terms</h2>
     <p>Welcome to <strong>Phrist Home Journey</strong>. Before you continue, please review and accept the following:</p>
     <ul>
-      <li>This site is an independent property inquiry platform and is not the official website of PHirst Park Homes.</li>
+      <li>This website is not the official website of Phirst Park Homes. This is a commercial website used for inquiries only, and it is not a virus or phishing website. It is used solely for commercial purposes and for convenient online inquiries. Rest assured, once you submit your personal information, we will verify and contact you for confirmation.</li>
       <li>All property details, prices, and computations are subject to change without prior notice.</li>
       <li>Submitting an inquiry does not guarantee reservation or approval.</li>
       <li>Your submitted information will be used solely for assisting with your property inquiry and will not be shared with unauthorized third parties.</li>
@@ -472,15 +497,13 @@
 <div class="toast" id="toast"></div>
 
 <script>
-// ============================================================
 // 📸 PROJECT DATA — DITO MO ILALAGAY ANG MGA LARAWAN
-// ============================================================
 // Para magdagdag ng pictures sa bawat project:
 // 1. I-upload ang mga pictures sa GitHub repo mo (halimbawa sa folder na "images/")
 // 2. Sa bawat project object sa ibaba, idagdag ang property na "images: [...]"
 //    Halimbawa:
 //      images: ["images/tanza-1.jpg", "images/tanza-2.jpg", "images/tanza-3.jpg"]
-// 3. Kung wala pang images, iwanan lang na walang "images" property o empty array: []
+// 3. Kung wala pang images, iwanan lang na empty array: []
 // ============================================================
 
 const projects = [
@@ -500,7 +523,7 @@ const projects = [
   {
     name: "Gen Tri", region: "Luzon", province: "Cavite",
     address: "General Trias, Cavite",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["From Makati: approx. 1hr 20mins", "From Manila: approx. 1hr 30mins"],
     gateways: ["Cavite Expressway (CAVITEX)", "South Luzon Expressway (SLEX)", "Aguinaldo Highway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Play Pen"],
@@ -510,7 +533,7 @@ const projects = [
   {
     name: "Calamba", region: "Luzon", province: "Laguna",
     address: "Brgy. Palo Alto, Calamba, Laguna",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["From Makati: 1hr", "From Manila: 1hr 14mins"],
     gateways: ["South Luzon Expressway (SLEX), Canlubang Exit"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Area)", "Plug N' Surf WiFi Area", "PHirst Stop", "Little Worm Climber", "Butterfly Net", "Adult Fitness Station", "Wellness Camp"],
@@ -523,7 +546,7 @@ const projects = [
   {
     name: "Naic", region: "Luzon", province: "Cavite",
     address: "Governor's Drive, Brgy. Halang, Sabang and San Roque, Naic, Cavite",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["From Makati: 1hr 30mins", "From Manila: 1hr 40mins"],
     gateways: ["Cavite Expressway (CAVITEX)", "South Luzon Expressway (SLEX)", "Aguinaldo Highway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Play Pen", "Playground", "Bark Park", "Foot Reflexology", "Outdoor Gym", "Linear Park", "WiFi Nodes"],
@@ -536,7 +559,7 @@ const projects = [
   {
     name: "Calamba West", region: "Luzon", province: "Laguna",
     address: "Calamba West, Laguna",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["Via SLEX"],
     gateways: ["South Luzon Expressway (SLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -545,7 +568,7 @@ const projects = [
   {
     name: "San Pablo", region: "Luzon", province: "Laguna",
     address: "San Pablo, Laguna",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["Via SLEX"],
     gateways: ["South Luzon Expressway (SLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -554,7 +577,7 @@ const projects = [
   {
     name: "San Pablo East", region: "Luzon", province: "Laguna",
     address: "San Pablo East, Laguna",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["Via SLEX"],
     gateways: ["South Luzon Expressway (SLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -563,7 +586,7 @@ const projects = [
   {
     name: "Tayabas", region: "Luzon", province: "Quezon",
     address: "Tayabas, Quezon",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["Via SLEX / Quezon"],
     gateways: ["South Luzon Expressway (SLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -572,7 +595,7 @@ const projects = [
   {
     name: "Lipa", region: "Luzon", province: "Batangas",
     address: "Lipa, Batangas",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["Via SLEX / STAR Tollway"],
     gateways: ["South Luzon Expressway (SLEX)", "STAR Tollway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -581,7 +604,7 @@ const projects = [
   {
     name: "The Cove at Lipa", region: "Luzon", province: "Batangas",
     address: "Lipa, Batangas",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["Via SLEX / STAR Tollway"],
     gateways: ["South Luzon Expressway (SLEX)", "STAR Tollway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -590,7 +613,7 @@ const projects = [
   {
     name: "Sto. Tomas", region: "Luzon", province: "Batangas",
     address: "Sto. Tomas, Batangas",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["Via SLEX"],
     gateways: ["South Luzon Expressway (SLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -599,7 +622,7 @@ const projects = [
   {
     name: "Pandi", region: "Luzon", province: "Bulacan",
     address: "Pandi, Bulacan",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["Via NLEX"],
     gateways: ["North Luzon Expressway (NLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -608,7 +631,7 @@ const projects = [
   {
     name: "Baliwag", region: "Luzon", province: "Bulacan",
     address: "Baliwag, Bulacan",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["Via NLEX"],
     gateways: ["North Luzon Expressway (NLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -617,7 +640,7 @@ const projects = [
   {
     name: "Batulao", region: "Luzon", province: "Batangas",
     address: "Batulao, Batangas",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["Via SLEX / Tagaytay"],
     gateways: ["South Luzon Expressway (SLEX)", "Tagaytay-Nasugbu Road"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -626,7 +649,7 @@ const projects = [
   {
     name: "Magalang", region: "Luzon", province: "Pampanga",
     address: "Magalang, Pampanga",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["From Quezon City: 2 hrs", "From Clark Airport: 30 mins"],
     gateways: ["North Luzon Expressway (NLEX) via Angeles Exit", "MacArthur Highway", "Magalang-Angeles Road"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Play Pen"],
@@ -635,7 +658,7 @@ const projects = [
   {
     name: "Magalang East", region: "Luzon", province: "Pampanga",
     address: "Brgy. Santo Rosario, Magalang, Pampanga",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["From Quezon City: 2 hrs", "From Clark International Airport: 30 mins"],
     gateways: ["North Luzon Expressway (NLEX) via Angeles Exit", "MacArthur Highway", "Magalang-Angeles Road"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Helicopter Slide", "Bus Monkey Bars", "Snake and Ladders", "Linear Park"],
@@ -648,7 +671,7 @@ const projects = [
   {
     name: "Balanga", region: "Luzon", province: "Bataan",
     address: "Brgy. Cupang Proper & Brgy. Cataning, Balanga City, Bataan",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["From Makati: 2hrs 49mins", "From Manila: 3hrs 39mins"],
     gateways: ["Bataan Provincial Highway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Panorama Patch (Outdoor Cinema)", "Pass Central (Basketball Court)", "Play Pen", "Forest Park Balance Station", "Forest Park Log Station", "Forest Park Web Station", "Cycling Lane", "Jogging Lane"],
@@ -661,7 +684,7 @@ const projects = [
   {
     name: "Gapan", region: "Luzon", province: "Nueva Ecija",
     address: "Gapan, Nueva Ecija",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["Via NLEX"],
     gateways: ["North Luzon Expressway (NLEX)"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -670,7 +693,7 @@ const projects = [
   {
     name: "Bacolod", region: "Visayas", province: "Negros Occidental",
     address: "Bacolod, Negros Occidental",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["Via Bacolod-Silay Airport"],
     gateways: ["Bacolod-Silay Airport", "Bacolod City Proper"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -679,7 +702,7 @@ const projects = [
   {
     name: "Gen San", region: "Mindanao", province: "South Cotabato",
     address: "General Santos City, South Cotabato",
-    images: [], // 📸 ILAGAY DITO
+    images: [],
     travel: ["Via General Santos International Airport"],
     gateways: ["General Santos International Airport", "General Santos City Proper"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Play Pen"],
@@ -737,7 +760,6 @@ function openDetail(p) {
       <div class="detail-address">📍 ${p.address}</div>
     </div>
 
-    <!-- 📸 PROJECT GALLERY — DITO LALABAS ANG MGA LARAWAN -->
     ${p.images && p.images.length ? `
     <div class="project-gallery">
       <h3 style="color:var(--primary-dark); margin-bottom:0.75rem; border-left:3px solid var(--accent); padding-left:0.6rem;">Project Photos</h3>
@@ -806,18 +828,25 @@ function openDetail(p) {
     </div>
   `;
   detailView.classList.add('open');
+  detailView.classList.remove('closing');
   document.body.style.overflow = 'hidden';
 }
 
 function closeDetail() {
-  detailView.classList.remove('open');
-  document.body.style.overflow = '';
+  detailView.classList.add('closing');
+  setTimeout(() => {
+    detailView.classList.remove('open');
+    detailView.classList.remove('closing');
+    document.body.style.overflow = '';
+  }, 300);
 }
 
 function inquireFromDetail(name) {
   closeDetail();
-  document.getElementById('tripping').scrollIntoView({ behavior: 'smooth' });
-  showToast(`Ready to inquire about ${name}. Please select it in the dropdown below.`);
+  setTimeout(() => {
+    document.getElementById('tripping').scrollIntoView({ behavior: 'smooth' });
+    showToast(`Ready to inquire about ${name}. Please select it in the dropdown below.`);
+  }, 320);
 }
 
 // Dark mode
