@@ -74,7 +74,7 @@
     color: #fff;
     text-align: center;
     padding: 6rem 1.5rem;
-    background: #1a2a1e url('https://drive.google.com/thumbnail?id=1qXPJyl4hHwb_WCDI2TXi7OF5TWFcl6d4&sz=w1920') center/cover no-repeat;
+    background: #1a2a1e url('https://lh3.googleusercontent.com/d/1qXPJyl4hHwb_WCDI2TXi7OF5TWFcl6d4=s1920') center/cover no-repeat;
     overflow: hidden;
   }
   .hero::before {
@@ -558,7 +558,7 @@ const projects = [
     industrial: ["First Cavite Industrial Estate (~4.9 km)", "Gateway Business Park (~6.7 km)", "Cavite Economic Zone (~14 km)"],
     malls: ["WalterMart General Trias", "Robinsons Place General Trias", "Vista Mall General Trias", "SM City Rosario", "SM City Dasmariñas", "SM City Trece Martires"],
     dining: ["McDonald's Maple Grove", "McDonald's Sunterra", "Hap Chan - General Trias Cavite (inside Robinsons)"],
-    exactMapUrl: "https://maps.app.goo.gl/9BiYDyVHv37sNqaS6"
+    exactMapUrl: "https://www.google.com/maps?q=14.278994314446486,120.91850228566872&output=embed"
   },
   {
     name: "Gen Tri", region: "Luzon", province: "Cavite",
@@ -797,7 +797,7 @@ function driveVideoUrl(fileId) {
   return `https://drive.google.com/file/d/${fileId}/preview`;
 }
 function driveImageUrl(fileId, size = 1200) {
-  return `https://drive.google.com/thumbnail?id=${fileId}&sz=w${size}`;
+  return `https://lh3.googleusercontent.com/d/${fileId}=s${size}`;
 }
 
 function renderModelCards(models, projectName) {
@@ -860,7 +860,7 @@ function renderModelCards(models, projectName) {
           <div class="model-carousel" id="${carouselId}" data-index="0">
             ${imgs.length ? `
               <div class="carousel-track">
-                ${imgs.map(src => `<img src="${src}" alt="${m.name} photo" loading="lazy">`).join('')}
+                ${imgs.map(src => `<img src="${driveImageUrl(src)}" alt="${m.name} photo" loading="lazy">`).join('')}
               </div>
               ${imgs.length > 1 ? `
               <button class="carousel-btn prev" onclick="slideCarousel('${carouselId}', -1)">‹</button>
