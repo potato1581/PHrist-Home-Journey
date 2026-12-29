@@ -6,10 +6,10 @@
 <meta name="text-scale" content="scale">
 <meta name="description" content="Phrist Home Journey - Find your affordable PHirst Park Homes property across the Philippines. Book a tripping today.">
 <title>Phrist Home Journey | Find Your PHirst Home</title>
-  <!-- 🖼️ FAVICON — LOGO SA TAB NG BROWSER -->
+  <!-- 🖼️ FAVICON — LOGO SA TAB NG BROWSER (pare-pareho sa logo PH.png) -->
 <link rel="icon" type="image/png" href="logo PH.png">
-<link rel="shortcut icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="shortcut icon" type="image/png" href="logo PH.png">
+<link rel="apple-touch-icon" href="logo PH.png">
 <style>
   :root {
     --bg: #DCEFC4;
@@ -375,7 +375,7 @@
 <body>
 
 <header>
-  <!-- 🖼️ LOGO — Naka-set na sa "logo PH.png" base sa upload mo sa GitHub -->
+  <!-- 🖼️ LOGO -->
   <a href="#" class="logo">
     <img src="logo PH.png" alt="Phrist Home Journey Logo" class="logo-img">
     <span>Phrist Home Journey</span>
@@ -388,7 +388,7 @@
     <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
     <a href="#tripping">Book Tripping</a>
     <a href="#contact">Contact Us</a>
-    <!-- 🔗 FACEBOOK LINK — PALITAN ANG URL NA ITO NG TOTOONG FB PAGE MO -->
+    <!-- 🔗 FACEBOOK LINK -->
     <a href="https://www.facebook.com/profile.php?id=61550473300792" target="_blank" class="fb-link">Facebook Page</a>
   </nav>
 </header>
@@ -425,7 +425,10 @@
     </div>
     <div class="form-group">
       <label for="phone">Contact Number *</label>
-      <input type="tel" id="phone" name="Phone" placeholder="091234567890" required>
+      <!-- 📱 NUMBERS ONLY, MAX 11 DIGITS -->
+      <input type="tel" id="phone" name="Phone" placeholder="09123456789"
+             inputmode="numeric" pattern="[0-9]{11}" maxlength="11"
+             title="Please enter exactly 11 digits (numbers only)" required>
     </div>
     <div class="form-group">
       <label for="email">Email *</label>
@@ -443,7 +446,7 @@
     </div>
     <div class="form-group">
       <label for="meetupLocation">Meetup Location *</label>
-      <input type="" id="meetupLocation" name="MeetupLocation" placeholder="e.g. Project Site" required>
+      <input type="text" id="meetupLocation" name="MeetupLocation" placeholder="e.g. Project Site" required>
     </div>
     <div class="form-group">
       <label for="message">Message (Optional)</label>
@@ -457,11 +460,11 @@
 <section id="contact">
   <h2>Contact Us</h2>
   <div class="contact-info">
-    <!-- 🔗 FACEBOOK LINK — PALITAN ANG URL -->
+    <!-- 🔗 FACEBOOK LINK -->
     <div class="contact-item"><strong>Facebook:</strong> <a href="https://www.facebook.com/profile.php?id=61550473300792" target="_blank">Phrist Home Journey</a></div>
-    <!-- 📧 EMAIL — PALITAN ANG EMAIL -->
+    <!-- 📧 EMAIL -->
     <div class="contact-item"><strong>Email:</strong> <a href="mailto:mabelmolano082@gmail.com">mabelmolano082@gmail.com</a></div>
-    <!-- 📱 MOBILE — PALITAN ANG NUMBER -->
+    <!-- 📱 MOBILE -->
     <div class="contact-item"><strong>Mobile:</strong> <a href="tel:+639272600085">+63 927 260 0085</a></div>
   </div>
 </section>
@@ -498,19 +501,11 @@
 
 <script>
 // 📸 PROJECT DATA — DITO MO ILALAGAY ANG MGA LARAWAN
-// Para magdagdag ng pictures sa bawat project:
-// 1. I-upload ang mga pictures sa GitHub repo mo (halimbawa sa folder na "images/")
-// 2. Sa bawat project object sa ibaba, idagdag ang property na "images: [...]"
-//    Halimbawa:
-//      images: ["images/tanza-1.jpg", "images/tanza-2.jpg", "images/tanza-3.jpg"]
-// 3. Kung wala pang images, iwanan lang na empty array: []
-// ============================================================
-
 const projects = [
   {
     name: "Tanza", region: "Luzon", province: "Cavite",
     address: "Governor's Drive, Brgy. Tanauan, Tanza, Cavite",
-    images: [], // 📸 ILAGAY DITO: ["images/tanza-1.jpg", "images/tanza-2.jpg"]
+    images: [],
     travel: ["From Makati: 1hr 30mins", "From Manila: 1hr 40mins"],
     gateways: ["Cavite Expressway (CAVITEX)", "South Luzon Expressway (SLEX)", "Aguinaldo Highway"],
     amenities: ["Prime Hub (Village Clubhouse)", "Puddle Place (Pool & Waterplay)", "Pass Central (Basketball Court)", "Panorama Patch (Outdoor Cinema)", "Play Pen", "Playground", "Bark Park", "Foot Reflexology", "Outdoor Gym", "Linear Park", "WiFi Nodes"],
@@ -877,6 +872,15 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
 }
 
+// 📱 PHONE INPUT: Numbers only, max 11 digits
+const phoneInput = document.getElementById('phone');
+phoneInput.addEventListener('input', (e) => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 11);
+});
+phoneInput.addEventListener('keypress', (e) => {
+  if (!/[0-9]/.test(e.key)) e.preventDefault();
+});
+
 // Form submit
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyg97xGnRDYuMCeuOX_e94zcZ7eFuQN3nA6Mj4X7ii8EOyaR6OQoCzmXRWR_FWJ8XFCmQ/exec';
 const form = document.getElementById('trippingForm');
@@ -885,6 +889,16 @@ const submitBtn = document.getElementById('submitBtn');
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
+
+  // Extra validation: exactly 11 digits
+  const phoneVal = phoneInput.value.trim();
+  if (!/^\d{11}$/.test(phoneVal)) {
+    status.textContent = '❌ Contact number must be exactly 11 digits (numbers only).';
+    status.style.color = '#c0392b';
+    phoneInput.focus();
+    return;
+  }
+
   submitBtn.disabled = true;
   submitBtn.textContent = 'Submitting...';
   status.textContent = 'Sending your inquiry...';
