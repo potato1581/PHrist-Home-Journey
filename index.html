@@ -230,7 +230,7 @@
   .model-quote-btn:hover { background: var(--primary); transform: translateY(-1px); }
   .model-carousel {
     position: relative; border-radius: 10px; overflow: hidden;
-    background: var(--surface-alt); aspect-ratio: 4 / 3; min-height: 220px;
+    background: var(--surface-alt); aspect-ratio: 16 / 9; min-height: 220px;
     display: flex; align-items: center; justify-content: center;
   }
   .carousel-track { display: flex; width: 100%; height: 100%; transition: transform 0.45s ease; }
@@ -255,7 +255,14 @@
   }
   .carousel-dots span.active { background: #fff; }
   .model-video {
-    width: 100%; height: 100%; border: none; border-radius: 10px; display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 10px;
+    display: block;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
   }
   .video-switcher {
     display: flex; gap: 0.5rem; margin-top: 0.5rem; justify-content: center;
@@ -872,8 +879,7 @@ function renderModelCards(models, projectName) {
               <div id="${vidWrapId}" style="width:100%;height:100%;">
                 <iframe class="model-video"
                   src="${driveVideoUrl(vids[0])}"
-                  allow="autoplay; fullscreen"
-                  allowfullscreen
+                  allow="autoplay"
                   loading="lazy"></iframe>
               </div>
               ${vids.length > 1 ? `
