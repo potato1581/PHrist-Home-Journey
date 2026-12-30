@@ -26,6 +26,7 @@
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.6; color: var(--text); background: var(--bg);
     transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
   }
   header {
     position: sticky; top: 0; z-index: 100;
@@ -200,15 +201,32 @@
     color: var(--primary-dark); font-size: 1.2rem; margin-bottom: 1rem;
     border-left: 4px solid var(--accent); padding-left: 0.6rem;
   }
+
+  /* === FIX MOBILE OVERFLOW & VIDEO ASPECT RATIO === */
   .model-card {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem;
-    box-shadow: var(--shadow); align-items: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+    align-items: center;
+    overflow: hidden;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   .model-card.reverse { direction: rtl; }
   .model-card.reverse > * { direction: ltr; }
-  @media (max-width: 768px) { .model-card, .model-card.reverse { grid-template-columns: 1fr; direction: ltr; } }
+
+  .model-info,
+  .model-carousel {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .model-info h4 { font-size: 1.4rem; color: var(--primary-dark); margin-bottom: 0.5rem; font-style: italic; }
   .model-info p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1rem; }
   .model-specs { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.1rem; }
@@ -228,10 +246,18 @@
   }
   .model-quote-btn svg { width: 16px; height: 16px; }
   .model-quote-btn:hover { background: var(--primary); transform: translateY(-1px); }
+
   .model-carousel {
-    position: relative; border-radius: 10px; overflow: hidden;
-    background: var(--surface-alt); aspect-ratio: 16 / 9; min-height: 220px;
-    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--surface-alt);
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .carousel-track { display: flex; width: 100%; height: 100%; transition: transform 0.45s ease; }
   .carousel-track img { width: 100%; height: 100%; object-fit: cover; flex-shrink: 0; }
@@ -254,15 +280,17 @@
     background: rgba(255,255,255,0.5); cursor: pointer; transition: background 0.2s;
   }
   .carousel-dots span.active { background: #fff; }
+
   .model-video {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     border: none;
     border-radius: 10px;
     display: block;
-    position: absolute;
-    inset: 0;
     object-fit: cover;
+    background: #000;
   }
   .video-switcher {
     display: flex; gap: 0.5rem; margin-top: 0.5rem; justify-content: center;
@@ -276,6 +304,22 @@
   }
   .video-switcher button.active,
   .video-switcher button:hover { background: var(--primary-dark); border-color: var(--accent); }
+
+  @media (max-width: 768px) {
+    .model-card,
+    .model-card.reverse {
+      grid-template-columns: 1fr;
+      direction: ltr;
+      padding: 1rem;
+      gap: 1rem;
+    }
+    .model-carousel {
+      aspect-ratio: 16 / 9;
+      min-height: 180px;
+      width: 100%;
+    }
+  }
+
   .project-gallery { margin: 1rem 0 1.5rem; }
   .project-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; }
   .project-gallery-grid img {
@@ -876,7 +920,7 @@ function renderModelCards(models, projectName) {
                 ${imgs.map((_, i) => `<span class="${i === 0 ? 'active' : ''}" onclick="goToSlide('${carouselId}', ${i})"></span>`).join('')}
               </div>` : ''}
             ` : vids.length ? `
-              <div id="${vidWrapId}" style="width:100%;height:100%;">
+              <div id="${vidWrapId}" style="position:absolute;inset:0;width:100%;height:100%;">
                 <iframe class="model-video"
                   src="${driveVideoUrl(vids[0])}"
                   allow="autoplay"
