@@ -22,6 +22,7 @@
     --border: rgba(147, 212, 134, 0.25);
     --shadow: 0 8px 32px rgba(0,0,0,0.45);
     --gold: #E8B84B;
+    --hover-dark: #2d5a34; /* bagong dark green hover */
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -41,7 +42,7 @@
     height: 100%;
     z-index: -1;
     pointer-events: none;
-    background: #0a0e0a; /* fallback habang naglo-load */
+    background: #0a0e0a;
   }
   #vanta-bg canvas {
     display: block !important;
@@ -69,11 +70,16 @@
   nav { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
   nav a {
     text-decoration: none; color: #fff; font-size: 0.95rem;
-    padding: 0.25rem 0; border-bottom: 2px solid transparent;
-    transition: border-color 0.2s, color 0.2s;
+    padding: 0.25rem 0.4rem; border-bottom: 2px solid transparent;
+    border-radius: 4px;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
     text-shadow: 0 2px 8px rgba(0,0,0,0.6);
   }
-  nav a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+  nav a:hover {
+    border-bottom-color: var(--accent);
+    color: var(--accent);
+    background: rgba(45, 90, 52, 0.55); /* dark green hover */
+  }
   .fb-link {
     background: var(--primary-dark); color: #fff !important;
     padding: 0.45rem 1rem !important; border-radius: 6px;
@@ -81,7 +87,9 @@
     transition: background 0.2s;
     text-shadow: none;
   }
-  .fb-link:hover { background: var(--primary); }
+  .fb-link:hover {
+    background: var(--hover-dark); /* dark green hover */
+  }
   .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #fff; }
   .header-actions { display: flex; gap: 0.5rem; align-items: center; }
   @media (max-width: 768px) {
@@ -90,7 +98,7 @@
     .logo-img { height: 34px; } .logo { font-size: 1rem; }
   }
 
-  /* HERO — 100% transparent */
+  /* HERO */
   .hero {
     background: transparent !important;
     color: #fff;
@@ -121,7 +129,7 @@
     border-radius: 8px;
     text-decoration: none;
     font-weight: 700;
-    transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.2s, color 0.2s;
     box-shadow: 0 6px 20px rgba(232, 184, 75, 0.4);
     border: none;
     cursor: pointer;
@@ -129,11 +137,12 @@
   }
   .btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(232, 184, 75, 0.6);
-    background: #f2c55e;
+    box-shadow: 0 8px 28px rgba(45, 90, 52, 0.6);
+    background: var(--hover-dark); /* dark green */
+    color: var(--gold); /* gold text para readable */
   }
 
-  /* Sections — 100% transparent */
+  /* Sections */
   section {
     padding: 3rem 1.75rem;
     max-width: 1200px;
@@ -167,7 +176,11 @@
     background: rgba(10, 18, 14, 0.65); color: var(--accent); border-radius: 20px;
     cursor: pointer; font-size: 0.9rem; font-weight: 500; transition: all 0.2s;
   }
-  .filter-btn.active, .filter-btn:hover { background: var(--accent); color: #141a12; }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--hover-dark); /* dark green */
+    color: var(--gold);
+    border-color: var(--gold);
+  }
 
   .project-grid {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -184,8 +197,8 @@
   }
   .project-tile:hover {
     transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 10px 28px rgba(147, 212, 134, 0.45);
-    border-color: var(--gold);
+    box-shadow: 0 10px 28px rgba(45, 90, 52, 0.6);
+    border-color: var(--hover-dark); /* dark green */
   }
   .project-tile::before {
     content: ''; position: absolute; inset: 0;
@@ -193,7 +206,7 @@
     transition: background 0.3s;
   }
   .project-tile:hover::before {
-    background: linear-gradient(180deg, rgba(69,122,76,0.25) 0%, rgba(10,16,12,0.85) 100%);
+    background: linear-gradient(180deg, rgba(45,90,52,0.35) 0%, rgba(10,16,12,0.85) 100%);
   }
   .tile-name {
     position: relative; z-index: 2; color: #fff;
@@ -232,7 +245,11 @@
     cursor: pointer; font-size: 0.9rem; font-weight: 500;
     margin-bottom: 1.5rem; transition: all 0.2s;
   }
-  .back-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .back-btn:hover {
+    border-color: var(--hover-dark);
+    background: rgba(45, 90, 52, 0.55);
+    color: var(--gold);
+  }
   .detail-hero {
     background: linear-gradient(135deg, rgba(69,122,76,0.9), rgba(100,179,124,0.9));
     color: #fff; border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 1.5rem;
@@ -309,11 +326,15 @@
   .model-quote-btn {
     background: var(--primary-dark); color: #fff; border: none;
     padding: 0.65rem 1.4rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
-    cursor: pointer; transition: background 0.2s, transform 0.15s;
+    cursor: pointer; transition: background 0.2s, transform 0.15s, color 0.2s;
     display: inline-flex; align-items: center; gap: 0.4rem;
   }
   .model-quote-btn svg { width: 16px; height: 16px; }
-  .model-quote-btn:hover { background: var(--primary); transform: translateY(-1px); }
+  .model-quote-btn:hover {
+    background: var(--hover-dark); /* dark green */
+    color: var(--gold);
+    transform: translateY(-1px);
+  }
 
   .model-carousel {
     position: relative;
@@ -337,7 +358,10 @@
     display: flex; align-items: center; justify-content: center;
     transition: background 0.2s; z-index: 3;
   }
-  .carousel-btn:hover { background: rgba(0,0,0,0.85); }
+  .carousel-btn:hover {
+    background: rgba(45, 90, 52, 0.95); /* dark green */
+    color: var(--gold);
+  }
   .carousel-btn.prev { left: 0.5rem; } .carousel-btn.next { right: 0.5rem; }
   .carousel-dots {
     position: absolute; bottom: 0.5rem; left: 50%; transform: translateX(-50%);
@@ -355,7 +379,8 @@
     object-fit: cover; background: #000;
   }
   .video-switcher {
-    display: flex; gap: 0.5rem; margin-top: 0.5rem; justify-content: center;
+    display: none;
+    gap: 0.5rem; margin-top: 0.5rem; justify-content: center;
     position: absolute; bottom: 0.5rem; left: 50%; transform: translateX(-50%);
     z-index: 4; flex-wrap: wrap;
   }
@@ -365,7 +390,11 @@
     cursor: pointer; font-weight: 500; transition: background 0.2s;
   }
   .video-switcher button.active,
-  .video-switcher button:hover { background: var(--primary-dark); border-color: var(--gold); }
+  .video-switcher button:hover {
+    background: var(--hover-dark); /* dark green */
+    border-color: var(--gold);
+    color: var(--gold);
+  }
 
   @media (max-width: 768px) {
     .model-card, .model-card.reverse {
@@ -401,22 +430,29 @@
     border-radius: 8px; font-size: 1rem; font-family: inherit;
     background: rgba(10, 16, 12, 0.65);
     color: #fff;
-    transition: border-color 0.2s, background 0.3s;
+    transition: border-color 0.2s, background 0.3s, box-shadow 0.2s;
     box-sizing: border-box;
   }
   .form-group textarea { resize: none; min-height: 90px; }
   .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(220, 240, 220, 0.6); }
   .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-    outline: none; border-color: var(--gold);
+    outline: none;
+    border-color: var(--hover-dark);
     background: rgba(12, 20, 14, 0.85);
+    box-shadow: 0 0 0 3px rgba(45, 90, 52, 0.35);
   }
   .form-submit {
     background: var(--gold); color: #141a12; border: none;
     padding: 0.85rem 2rem; border-radius: 8px; font-size: 1rem; font-weight: 700;
-    cursor: pointer; width: 100%; transition: background 0.2s, transform 0.15s;
+    cursor: pointer; width: 100%;
+    transition: background 0.2s, transform 0.15s, color 0.2s;
     box-shadow: 0 6px 20px rgba(232,184,75,0.35);
   }
-  .form-submit:hover { background: #f2c55e; transform: translateY(-1px); }
+  .form-submit:hover {
+    background: var(--hover-dark); /* dark green */
+    color: var(--gold);
+    transform: translateY(-1px);
+  }
   .form-submit:disabled { opacity: 0.6; cursor: not-allowed; }
   .form-status { margin-top: 0.75rem; font-size: 0.9rem; text-align: center; text-shadow: 0 2px 8px rgba(0,0,0,0.8); }
 
@@ -428,11 +464,16 @@
   .contact-item strong { color: var(--accent); }
   .contact-item a {
     color: var(--accent); text-decoration: none;
+    padding: 0.1rem 0.3rem; border-radius: 4px;
     border-bottom: 1px dashed rgba(147,212,134,0.6);
+    transition: all 0.2s;
   }
-  .contact-item a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  .contact-item a:hover {
+    color: var(--gold);
+    background: rgba(45, 90, 52, 0.55); /* dark green hover */
+    border-bottom-color: var(--gold);
+  }
 
-  /* Footer — 100% transparent */
   footer {
     text-align: center;
     padding: 2.5rem 1.5rem;
@@ -476,8 +517,12 @@
     background: var(--gold); color: #141a12; border: none;
     padding: 0.75rem 1.5rem; border-radius: 8px; font-size: 1rem; font-weight: 700;
     cursor: pointer; width: 100%; margin-top: 0.75rem;
+    transition: background 0.2s, color 0.2s;
   }
-  .terms-accept:hover { background: #f2c55e; }
+  .terms-accept:hover {
+    background: var(--hover-dark); /* dark green */
+    color: var(--gold);
+  }
 </style>
 </head>
 <body>
@@ -665,10 +710,7 @@ const projects = [
         name: "Calista End",
         description: "Perfect for families looking for a corner unit with extra outdoor space and a modern townhouse layout.",
         images: [],
-        videos: [
-          "11IXHdUEA9wEUz6gH5U0sQTvsq2eKAJJe",
-          "1PNWZKCNvyV_B3zFAhKcuOrAKXGzlPCAF"
-        ],
+        videos: ["11IXHdUEA9wEUz6gH5U0sQTvsq2eKAJJe"],
         lotArea: "TBA", floorArea: "TBA", bathroom: "1", bedrooms: "2", carport: "1"
       },
       {
