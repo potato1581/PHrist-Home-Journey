@@ -12,14 +12,14 @@
 <style>
   :root {
     --bg: transparent;
-    --surface: rgba(12, 20, 15, 0.10);
-    --surface-alt: rgba(18, 28, 22, 0.18);
+    --surface: transparent;
+    --surface-alt: rgba(12, 20, 15, 0.25);
     --accent: #93D486;
     --primary: #64B37C;
     --primary-dark: #457A4C;
-    --text: #e8f4e0;
-    --text-muted: #b4ccb0;
-    --border: rgba(147, 212, 134, 0.18);
+    --text: #f2faf0;
+    --text-muted: #c2d9be;
+    --border: rgba(147, 212, 134, 0.25);
     --shadow: 0 8px 32px rgba(0,0,0,0.45);
     --gold: #E8B84B;
   }
@@ -30,14 +30,24 @@
     line-height: 1.6;
     color: var(--text);
     background: transparent;
-    transition: background 0.3s, color 0.3s;
     overflow-x: hidden;
+  }
+
+  /* 🌌 CANVAS STARFIELD — gumagalaw na bituin, walang itim na bar sa baba */
+  #starfield-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
   }
 
   /* Header */
   header {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(8, 14, 10, 0.55);
+    background: rgba(8, 14, 10, 0.65);
     border-bottom: 1px solid var(--border);
     padding: 0.75rem 1.5rem;
     display: flex; align-items: center;
@@ -46,15 +56,16 @@
     -webkit-backdrop-filter: blur(12px);
   }
   .logo {
-    font-weight: 700; font-size: 1.15rem; color: var(--text);
+    font-weight: 700; font-size: 1.15rem; color: #fff;
     text-decoration: none; display: flex; align-items: center; gap: 0.6rem;
   }
   .logo-img { height: 42px; width: auto; border-radius: 6px; object-fit: contain; }
   nav { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
   nav a {
-    text-decoration: none; color: var(--text); font-size: 0.95rem;
+    text-decoration: none; color: #fff; font-size: 0.95rem;
     padding: 0.25rem 0; border-bottom: 2px solid transparent;
     transition: border-color 0.2s, color 0.2s;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
   }
   nav a:hover { border-bottom-color: var(--accent); color: var(--accent); }
   .fb-link {
@@ -62,9 +73,10 @@
     padding: 0.45rem 1rem !important; border-radius: 6px;
     border-bottom: none !important; font-weight: 500;
     transition: background 0.2s;
+    text-shadow: none;
   }
   .fb-link:hover { background: var(--primary); }
-  .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text); }
+  .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #fff; }
   .header-actions { display: flex; gap: 0.5rem; align-items: center; }
   @media (max-width: 768px) {
     nav { display: none; width: 100%; flex-direction: column; gap: 0.75rem; padding: 1rem 0; }
@@ -72,31 +84,28 @@
     .logo-img { height: 34px; } .logo { font-size: 1rem; }
   }
 
-  /* HERO — 10% transparent glass */
+  /* HERO — 100% transparent */
   .hero {
-    position: relative;
+    background: transparent !important;
     color: #fff;
     text-align: center;
-    padding: 6rem 1.5rem;
-    background: rgba(10, 14, 26, 0.10);
-    overflow: hidden;
+    padding: 5.5rem 1.5rem 4rem;
     max-width: 1200px;
-    margin: 1.5rem auto 0;
-    border-radius: 16px;
+    margin: 0 auto;
   }
   .hero h1 {
-    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
     margin-bottom: 0.85rem;
     letter-spacing: -0.5px;
     color: #fff;
-    text-shadow: 0 4px 24px rgba(0,0,0,0.65);
+    text-shadow: 0 4px 28px rgba(0,0,0,0.85), 0 2px 8px rgba(0,0,0,0.9);
   }
   .hero p {
-    font-size: clamp(1rem, 2vw, 1.2rem);
-    opacity: 0.95;
+    font-size: clamp(1rem, 2vw, 1.22rem);
+    color: #f2faf0;
     max-width: 620px;
     margin: 0 auto 1.9rem;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    text-shadow: 0 3px 16px rgba(0,0,0,0.85), 0 1px 4px rgba(0,0,0,0.9);
   }
   .btn {
     display: inline-block;
@@ -107,44 +116,49 @@
     text-decoration: none;
     font-weight: 700;
     transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
-    box-shadow: 0 6px 20px rgba(232, 184, 75, 0.35);
+    box-shadow: 0 6px 20px rgba(232, 184, 75, 0.4);
     border: none;
     cursor: pointer;
     font-size: 1rem;
   }
   .btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 26px rgba(232, 184, 75, 0.5);
+    box-shadow: 0 8px 28px rgba(232, 184, 75, 0.6);
     background: #f2c55e;
   }
 
-  /* Sections — 10% transparent glass */
+  /* Sections — 100% transparent */
   section {
     padding: 3rem 1.75rem;
     max-width: 1200px;
-    margin: 1.5rem auto;
-    background: rgba(12, 20, 15, 0.10);
-    border: 1px solid rgba(147, 212, 134, 0.14);
-    border-radius: 16px;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    margin: 0 auto;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
   section h2 {
-    font-size: clamp(1.4rem, 3vw, 1.85rem);
+    font-size: clamp(1.5rem, 3vw, 2rem);
     margin-bottom: 1.5rem;
     color: var(--accent);
     border-left: 4px solid var(--gold);
     padding-left: 0.75rem;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    text-shadow: 0 3px 16px rgba(0,0,0,0.85);
   }
   #tripping { text-align: center; }
   #tripping h2 { border-left: none; padding-left: 0; text-align: center; }
   #tripping .tripping-form { margin: 0 auto; text-align: left; }
+  #properties > p,
+  #tripping > p {
+    color: #e2f2de !important;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+  }
 
-  .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.75rem; background: transparent; padding: 0; }
+  .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.75rem; background: transparent; padding: 0; justify-content: flex-start; }
   .filter-btn {
     padding: 0.5rem 1.15rem; border: 1.5px solid var(--accent);
-    background: rgba(20, 30, 24, 0.35); color: var(--accent); border-radius: 20px;
+    background: rgba(10, 18, 14, 0.65); color: var(--accent); border-radius: 20px;
     cursor: pointer; font-size: 0.9rem; font-weight: 500; transition: all 0.2s;
   }
   .filter-btn.active, .filter-btn:hover { background: var(--accent); color: #141a12; }
@@ -157,35 +171,36 @@
   .project-tile {
     position: relative; border-radius: 10px; overflow: hidden;
     aspect-ratio: 4 / 3; cursor: pointer;
-    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-    border: 2px solid transparent;
+    background: linear-gradient(135deg, rgba(69,122,76,0.92), rgba(100,179,124,0.92));
+    border: 2px solid rgba(147, 212, 134, 0.35);
     transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
     display: flex; align-items: center; justify-content: center;
   }
   .project-tile:hover {
     transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 10px 28px rgba(147, 212, 134, 0.35);
+    box-shadow: 0 10px 28px rgba(147, 212, 134, 0.45);
     border-color: var(--gold);
   }
   .project-tile::before {
     content: ''; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.6) 100%);
+    background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.65) 100%);
     transition: background 0.3s;
   }
   .project-tile:hover::before {
-    background: linear-gradient(180deg, rgba(69,122,76,0.25) 0%, rgba(20,30,24,0.82) 100%);
+    background: linear-gradient(180deg, rgba(69,122,76,0.25) 0%, rgba(10,16,12,0.85) 100%);
   }
   .tile-name {
     position: relative; z-index: 2; color: #fff;
     font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-weight: 700; font-style: italic;
     text-align: center; padding: 0.5rem;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.6); letter-spacing: 0.5px; transition: transform 0.25s;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.75); letter-spacing: 0.5px; transition: transform 0.25s;
   }
   .project-tile:hover .tile-name { transform: scale(1.08); }
   .tile-location {
     position: absolute; bottom: 0.6rem; left: 0.7rem; z-index: 2;
-    color: rgba(255,255,255,0.9); font-size: 0.72rem;
+    color: rgba(255,255,255,0.95); font-size: 0.72rem;
     text-transform: uppercase; letter-spacing: 1px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.8);
   }
   @media (max-width: 600px) {
     .project-tile { aspect-ratio: 1 / 1; }
@@ -195,7 +210,7 @@
   /* Detail View */
   #detailView {
     display: none; position: fixed; inset: 0; z-index: 200;
-    background: rgba(9, 14, 11, 0.92); overflow-y: auto; padding: 1.5rem;
+    background: rgba(8, 13, 10, 0.94); overflow-y: auto; padding: 1.5rem;
     animation: slideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -206,16 +221,16 @@
   @keyframes slideDown { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(40px); } }
   .detail-container { max-width: 900px; margin: 0 auto; }
   .back-btn {
-    background: rgba(20, 30, 24, 0.55); border: 1.5px solid var(--border);
+    background: rgba(20, 30, 24, 0.65); border: 1.5px solid var(--border);
     color: var(--text); padding: 0.6rem 1.2rem; border-radius: 8px;
     cursor: pointer; font-size: 0.9rem; font-weight: 500;
     margin-bottom: 1.5rem; transition: all 0.2s;
   }
   .back-btn:hover { border-color: var(--gold); color: var(--gold); }
   .detail-hero {
-    background: linear-gradient(135deg, rgba(69,122,76,0.85), rgba(100,179,124,0.85));
+    background: linear-gradient(135deg, rgba(69,122,76,0.9), rgba(100,179,124,0.9));
     color: #fff; border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 1.5rem;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45);
   }
   .detail-hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 0.5rem; }
   .detail-hero .detail-loc { opacity: 0.92; font-size: 1rem; }
@@ -258,7 +273,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
-    background: rgba(18, 28, 22, 0.35);
+    background: rgba(18, 28, 22, 0.45);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 1.5rem;
@@ -298,7 +313,7 @@
     position: relative;
     border-radius: 10px;
     overflow: hidden;
-    background: rgba(0,0,0,0.4);
+    background: rgba(0,0,0,0.5);
     width: 100%;
     aspect-ratio: 16 / 9;
     min-height: 200px;
@@ -362,58 +377,65 @@
   }
 
   .tripping-form {
-    background: rgba(18, 28, 22, 0.35);
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    padding: 1.75rem;
+    background: transparent;
+    border: none;
+    padding: 0;
     max-width: 580px;
-    box-shadow: var(--shadow);
     width: 100%;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
   }
   .form-group { margin-bottom: 1rem; }
-  .form-group label { display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 0.35rem; color: var(--text); }
+  .form-group label {
+    display: block; font-size: 0.92rem; font-weight: 600;
+    margin-bottom: 0.35rem; color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+  }
   .form-group input, .form-group select, .form-group textarea {
     width: 100%; padding: 0.7rem 0.9rem;
-    border: 1.5px solid var(--border);
+    border: 1.5px solid rgba(147, 212, 134, 0.4);
     border-radius: 8px; font-size: 1rem; font-family: inherit;
-    background: rgba(8, 14, 10, 0.55);
-    color: var(--text);
+    background: rgba(10, 16, 12, 0.65);
+    color: #fff;
     transition: border-color 0.2s, background 0.3s;
     box-sizing: border-box;
   }
   .form-group textarea { resize: none; min-height: 90px; }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(220, 240, 220, 0.6); }
   .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
     outline: none; border-color: var(--gold);
-    background: rgba(12, 20, 14, 0.75);
+    background: rgba(12, 20, 14, 0.85);
   }
   .form-submit {
     background: var(--gold); color: #141a12; border: none;
     padding: 0.85rem 2rem; border-radius: 8px; font-size: 1rem; font-weight: 700;
     cursor: pointer; width: 100%; transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 6px 20px rgba(232,184,75,0.35);
   }
   .form-submit:hover { background: #f2c55e; transform: translateY(-1px); }
   .form-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-  .form-status { margin-top: 0.75rem; font-size: 0.9rem; text-align: center; }
+  .form-status { margin-top: 0.75rem; font-size: 0.9rem; text-align: center; text-shadow: 0 2px 8px rgba(0,0,0,0.8); }
 
   .contact-info { display: flex; flex-wrap: wrap; gap: 2rem; }
-  .contact-item { font-size: 0.95rem; }
+  .contact-item {
+    font-size: 0.98rem; color: #fff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+  }
   .contact-item strong { color: var(--accent); }
-  .contact-item a { color: var(--accent); text-decoration: none; border-bottom: 1px dashed rgba(147,212,134,0.5); }
+  .contact-item a {
+    color: var(--accent); text-decoration: none;
+    border-bottom: 1px dashed rgba(147,212,134,0.6);
+  }
   .contact-item a:hover { color: var(--gold); border-bottom-color: var(--gold); }
 
-  /* Footer — 10% transparent glass */
+  /* Footer — 100% transparent */
   footer {
     text-align: center;
-    padding: 2rem 1.5rem;
+    padding: 2.5rem 1.5rem;
     border-top: 1px solid var(--border);
     font-size: 0.85rem;
-    color: var(--text-muted);
-    background: rgba(12, 20, 15, 0.10);
-    margin-top: 1.5rem;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    color: #d0e6cc;
+    background: transparent !important;
+    margin-top: 1rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.9);
   }
   footer p { margin-bottom: 0.35rem; }
   footer .foot-brand { font-weight: 600; color: var(--accent); }
@@ -429,13 +451,13 @@
 
   #termsModal {
     display: none; position: fixed; inset: 0; z-index: 2000;
-    background: rgba(6, 10, 8, 0.85);
+    background: rgba(6, 10, 8, 0.88);
     align-items: center; justify-content: center; padding: 1rem;
     backdrop-filter: blur(6px);
   }
   #termsModal.open { display: flex; }
   .terms-box {
-    background: rgba(16, 26, 20, 0.95);
+    background: rgba(16, 26, 20, 0.96);
     border: 1px solid var(--border);
     border-radius: 14px; max-width: 560px; width: 100%; max-height: 85vh; overflow-y: auto;
     padding: 1.75rem; box-shadow: 0 20px 60px rgba(0,0,0,0.6);
@@ -454,8 +476,8 @@
 </head>
 <body>
 
-<!-- 🌌 STARFIELD ANIMATION (CodePen iframe) -->
-<iframe src="https://codepen.io/sacsam005/embed/BaJmaXy?default-tab=result&theme-id=dark" title="Starfield Animation" loading="lazy" style="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:-1" allowfullscreen></iframe>
+<!-- 🌌 ANIMATED STARFIELD CANVAS -->
+<canvas id="starfield-canvas" aria-hidden="true"></canvas>
 
 <header>
   <a href="#" class="logo">
@@ -481,7 +503,7 @@
 
 <section id="properties">
   <h2>Choose Your PHirst Property</h2>
-  <p style="color:var(--text-muted); margin-bottom:1rem; font-size:0.95rem;">
+  <p style="margin-bottom:1rem; font-size:0.95rem;">
     Tap any location to see full details, amenities, and nearby establishments. Prices available upon inquiry.
   </p>
   <div class="filter-bar" id="filterBar">
@@ -495,7 +517,7 @@
 
 <section id="tripping">
   <h2>Book a Tripping / Inquire</h2>
-  <p style="margin-bottom:1rem; color:var(--text-muted);">
+  <p style="margin-bottom:1.2rem;">
     Fill out the form and we'll get back to you with pricing and schedule.
   </p>
   <form class="tripping-form" id="trippingForm">
@@ -548,7 +570,7 @@
 <footer>
   <p class="foot-brand">Phrist Home Journey</p>
   <p>&copy; 2026 Phrist Home Journey. Inquire now and check the latest computation.</p>
-  <p style="font-size:0.78rem; opacity:0.75;">Independent property listing site. All information subject to change without prior notice.</p>
+  <p style="font-size:0.78rem; opacity:0.85;">Independent property listing site. All information subject to change without prior notice.</p>
 </footer>
 
 <div id="detailView">
@@ -574,6 +596,96 @@
 <div class="toast" id="toast"></div>
 
 <script>
+// === STARFIELD CANVAS ANIMATION ===
+(function initStarfield() {
+  const canvas = document.getElementById('starfield-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, stars = [], shootingStars = [];
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    createStars();
+  }
+
+  function createStars() {
+    stars = [];
+    const count = Math.floor((w * h) / 5500);
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.5 + 0.4,
+        alpha: Math.random() * 0.6 + 0.35,
+        speed: Math.random() * 0.22 + 0.04,
+        twinkle: Math.random() * Math.PI * 2,
+        twinkleSpeed: Math.random() * 0.03 + 0.008
+      });
+    }
+  }
+
+  function spawnShootingStar() {
+    if (Math.random() < 0.012 && shootingStars.length < 2) {
+      shootingStars.push({
+        x: Math.random() * w * 0.8,
+        y: Math.random() * h * 0.4,
+        len: Math.random() * 130 + 70,
+        speed: Math.random() * 8 + 6,
+        angle: Math.PI / 4,
+        alpha: 1
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const grad = ctx.createRadialGradient(w/2, h, 0, w/2, h, Math.max(w, h));
+    grad.addColorStop(0, '#1e2c3a');
+    grad.addColorStop(0.6, '#121a24');
+    grad.addColorStop(1, '#07090e');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    for (const s of stars) {
+      s.twinkle += s.twinkleSpeed;
+      const tw = 0.55 + Math.sin(s.twinkle) * 0.45;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha * tw})`;
+      ctx.fill();
+      s.y += s.speed;
+      if (s.y > h) { s.y = 0; s.x = Math.random() * w; }
+    }
+
+    spawnShootingStar();
+    for (let i = shootingStars.length - 1; i >= 0; i--) {
+      const ss = shootingStars[i];
+      const dx = Math.cos(ss.angle) * ss.len;
+      const dy = Math.sin(ss.angle) * ss.len;
+      const g = ctx.createLinearGradient(ss.x, ss.y, ss.x - dx, ss.y - dy);
+      g.addColorStop(0, `rgba(255,255,255,${ss.alpha})`);
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.beginPath();
+      ctx.moveTo(ss.x, ss.y);
+      ctx.lineTo(ss.x - dx, ss.y - dy);
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ss.x += Math.cos(ss.angle) * ss.speed;
+      ss.y += Math.sin(ss.angle) * ss.speed;
+      ss.alpha -= 0.014;
+      if (ss.alpha <= 0 || ss.x > w || ss.y > h) shootingStars.splice(i, 1);
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  draw();
+})();
+
 const projects = [
   {
     name: "Tanza", region: "Luzon", province: "Cavite",
