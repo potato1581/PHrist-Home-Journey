@@ -13,17 +13,17 @@
   :root {
     --bg: transparent;
     --surface: transparent;
-    --surface-alt: rgba(20, 8, 10, 0.35);
-    --accent: #ff8a95;
-    --primary: #de2132;
-    --primary-dark: #a01020;
+    --surface-alt: rgba(18, 6, 8, 0.35);
+    --accent: #ff6b7a;
+    --primary: #c81e2e;
+    --primary-dark: #8b1520;
     --text: #faf2f2;
     --text-muted: #d9c2c4;
-    --border: rgba(255, 138, 149, 0.28);
+    --border: rgba(255, 107, 122, 0.28);
     --shadow: 0 8px 32px rgba(0,0,0,0.5);
-    --gold: #de2132;
-    --gold-hover: #ff3b4e;
-    --hover-dark: #6b1018;
+    --gold: #c81e2e;
+    --gold-hover: #e63946;
+    --hover-dark: #8b1520;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -43,7 +43,7 @@
     height: 100%;
     z-index: -1;
     pointer-events: none;
-    background: #0a0e0a;
+    background: #0a0406;
   }
   #vanta-bg canvas {
     display: block !important;
@@ -55,7 +55,7 @@
   /* Header */
   header {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(14, 6, 8, 0.7);
+    background: rgba(14, 5, 7, 0.72);
     border-bottom: 1px solid var(--border);
     padding: 0.75rem 1.5rem;
     display: flex; align-items: center;
@@ -79,7 +79,7 @@
   nav a:hover {
     border-bottom-color: var(--gold-hover);
     color: var(--gold-hover);
-    background: rgba(107, 16, 24, 0.6);
+    background: rgba(139, 21, 32, 0.6);
   }
   .fb-link {
     background: var(--primary-dark); color: #fff !important;
@@ -131,14 +131,14 @@
     text-decoration: none;
     font-weight: 700;
     transition: transform 0.15s, box-shadow 0.15s, background 0.2s, color 0.2s;
-    box-shadow: 0 6px 20px rgba(222, 33, 50, 0.5);
+    box-shadow: 0 6px 20px rgba(200, 30, 46, 0.55);
     border: none;
     cursor: pointer;
     font-size: 1rem;
   }
   .btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(255, 59, 78, 0.7);
+    box-shadow: 0 8px 28px rgba(230, 57, 70, 0.7);
     background: var(--gold-hover);
     color: #fff;
   }
@@ -174,7 +174,7 @@
   .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.75rem; background: transparent; padding: 0; justify-content: flex-start; }
   .filter-btn {
     padding: 0.5rem 1.15rem; border: 1.5px solid var(--gold-hover);
-    background: rgba(20, 8, 10, 0.65); color: var(--gold-hover); border-radius: 20px;
+    background: rgba(18, 6, 8, 0.65); color: var(--gold-hover); border-radius: 20px;
     cursor: pointer; font-size: 0.9rem; font-weight: 500; transition: all 0.2s;
   }
   .filter-btn.active, .filter-btn:hover {
@@ -191,14 +191,14 @@
   .project-tile {
     position: relative; border-radius: 10px; overflow: hidden;
     aspect-ratio: 4 / 3; cursor: pointer;
-    background: linear-gradient(135deg, rgba(160,16,32,0.92), rgba(222,33,50,0.92));
-    border: 2px solid rgba(255, 138, 149, 0.35);
+    background: linear-gradient(135deg, rgba(139,21,32,0.92), rgba(200,30,46,0.92));
+    border: 2px solid rgba(255, 107, 122, 0.35);
     transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
     display: flex; align-items: center; justify-content: center;
   }
   .project-tile:hover {
     transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 10px 28px rgba(255, 59, 78, 0.55);
+    box-shadow: 0 10px 28px rgba(230, 57, 70, 0.55);
     border-color: var(--gold-hover);
   }
   .project-tile::before {
@@ -207,7 +207,7 @@
     transition: background 0.3s;
   }
   .project-tile:hover::before {
-    background: linear-gradient(180deg, rgba(107,16,24,0.35) 0%, rgba(10,4,6,0.85) 100%);
+    background: linear-gradient(180deg, rgba(139,21,32,0.35) 0%, rgba(10,4,6,0.85) 100%);
   }
   .tile-name {
     position: relative; z-index: 2; color: #fff;
@@ -230,7 +230,7 @@
   /* Detail View */
   #detailView {
     display: none; position: fixed; inset: 0; z-index: 200;
-    background: rgba(8, 5, 6, 0.94); overflow-y: auto; padding: 1.5rem;
+    background: rgba(8, 4, 5, 0.94); overflow-y: auto; padding: 1.5rem;
     animation: slideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -241,18 +241,18 @@
   @keyframes slideDown { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(40px); } }
   .detail-container { max-width: 900px; margin: 0 auto; }
   .back-btn {
-    background: rgba(24, 12, 14, 0.65); border: 1.5px solid var(--border);
+    background: rgba(24, 10, 12, 0.65); border: 1.5px solid var(--border);
     color: var(--text); padding: 0.6rem 1.2rem; border-radius: 8px;
     cursor: pointer; font-size: 0.9rem; font-weight: 500;
     margin-bottom: 1.5rem; transition: all 0.2s;
   }
   .back-btn:hover {
     border-color: var(--gold-hover);
-    background: rgba(107, 16, 24, 0.6);
+    background: rgba(139, 21, 32, 0.6);
     color: #fff;
   }
   .detail-hero {
-    background: linear-gradient(135deg, rgba(160,16,32,0.92), rgba(222,33,50,0.92));
+    background: linear-gradient(135deg, rgba(139,21,32,0.92), rgba(200,30,46,0.92));
     color: #fff; border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 1.5rem;
     box-shadow: 0 8px 30px rgba(0,0,0,0.5);
   }
@@ -297,7 +297,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
-    background: rgba(24, 12, 14, 0.5);
+    background: rgba(24, 10, 12, 0.5);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 1.5rem;
@@ -360,7 +360,7 @@
     transition: background 0.2s; z-index: 3;
   }
   .carousel-btn:hover {
-    background: rgba(107, 16, 24, 0.95);
+    background: rgba(139, 21, 32, 0.95);
     color: #fff;
   }
   .carousel-btn.prev { left: 0.5rem; } .carousel-btn.next { right: 0.5rem; }
@@ -374,27 +374,15 @@
   }
   .carousel-dots span.active { background: var(--gold-hover); }
 
+  /* Native video tag — mas reliable kaysa Google Drive iframe */
   .model-video {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    border: none; border-radius: 10px; display: block;
-    object-fit: cover; background: #000;
-  }
-  .video-switcher {
-    display: none;
-    gap: 0.5rem; margin-top: 0.5rem; justify-content: center;
-    position: absolute; bottom: 0.5rem; left: 50%; transform: translateX(-50%);
-    z-index: 4; flex-wrap: wrap;
-  }
-  .video-switcher button {
-    background: rgba(0,0,0,0.7); color: #fff; border: 1px solid rgba(255,255,255,0.4);
-    padding: 0.3rem 0.8rem; border-radius: 6px; font-size: 0.78rem;
-    cursor: pointer; font-weight: 500; transition: background 0.2s;
-  }
-  .video-switcher button.active,
-  .video-switcher button:hover {
-    background: var(--hover-dark);
-    border-color: var(--gold-hover);
-    color: #fff;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 10px;
+    display: block;
+    object-fit: cover;
+    background: #000;
   }
 
   @media (max-width: 768px) {
@@ -427,7 +415,7 @@
   }
   .form-group input, .form-group select, .form-group textarea {
     width: 100%; padding: 0.7rem 0.9rem;
-    border: 1.5px solid rgba(255, 138, 149, 0.4);
+    border: 1.5px solid rgba(255, 107, 122, 0.4);
     border-radius: 8px; font-size: 1rem; font-family: inherit;
     background: rgba(14, 6, 8, 0.65);
     color: #fff;
@@ -440,14 +428,14 @@
     outline: none;
     border-color: var(--gold-hover);
     background: rgba(20, 8, 10, 0.85);
-    box-shadow: 0 0 0 3px rgba(222, 33, 50, 0.35);
+    box-shadow: 0 0 0 3px rgba(200, 30, 46, 0.35);
   }
   .form-submit {
     background: var(--gold); color: #fff; border: none;
     padding: 0.85rem 2rem; border-radius: 8px; font-size: 1rem; font-weight: 700;
     cursor: pointer; width: 100%;
     transition: background 0.2s, transform 0.15s, color 0.2s;
-    box-shadow: 0 6px 20px rgba(222,33,50,0.45);
+    box-shadow: 0 6px 20px rgba(200,30,46,0.45);
   }
   .form-submit:hover {
     background: var(--gold-hover);
@@ -466,12 +454,12 @@
   .contact-item a {
     color: var(--gold-hover); text-decoration: none;
     padding: 0.1rem 0.3rem; border-radius: 4px;
-    border-bottom: 1px dashed rgba(255, 138, 149, 0.6);
+    border-bottom: 1px dashed rgba(255, 107, 122, 0.6);
     transition: all 0.2s;
   }
   .contact-item a:hover {
     color: #fff;
-    background: rgba(107, 16, 24, 0.6);
+    background: rgba(139, 21, 32, 0.6);
     border-bottom-color: var(--gold-hover);
   }
 
@@ -499,7 +487,7 @@
 
   #termsModal {
     display: none; position: fixed; inset: 0; z-index: 2000;
-    background: rgba(6, 4, 5, 0.9);
+    background: rgba(6, 3, 4, 0.9);
     align-items: center; justify-content: center; padding: 1rem;
     backdrop-filter: blur(6px);
   }
@@ -647,7 +635,7 @@
 
 <div class="toast" id="toast"></div>
 
-<!-- === VANTA SCRIPTS (p5.js + vanta topology) === -->
+<!-- === VANTA SCRIPTS === -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.1.9/p5.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.topology.min.js"></script>
 <script>
@@ -662,8 +650,8 @@
       minWidth: 200.00,
       scale: 1.00,
       scaleMobile: 1.00,
-      color: 0xde2132,
-      backgroundColor: 0x0a0e0a
+      color: 0xc81e2e,
+      backgroundColor: 0x0a0406
     });
   } else {
     document.getElementById('vanta-bg').style.background =
@@ -1003,8 +991,9 @@ function startAutoSlide(id) {
   carouselTimers[id] = setInterval(() => slideCarousel(id, 1), 4000);
 }
 
+// Native Google Drive direct URL para sa <video> tag (mas reliable kaysa iframe)
 function driveVideoUrl(fileId) {
-  return `https://drive.google.com/file/d/${fileId}/preview?usp=sharing&rm=minimal`;
+  return `https://drive.google.com/uc?export=download&id=${fileId}`;
 }
 function driveImageUrl(fileId, size = 1200) {
   return `https://lh3.googleusercontent.com/d/${fileId}=s${size}`;
@@ -1019,7 +1008,6 @@ function renderModelCards(models, projectName) {
         const imgs = (m.images && m.images.length) ? m.images : [];
         const vids = (m.videos && m.videos.length) ? m.videos : [];
         const carouselId = `carousel-${projectName.replace(/\s+/g, '-')}-${idx}`;
-        const vidWrapId = `vidwrap-${projectName.replace(/\s+/g, '-')}-${idx}`;
         return `
         <div class="model-card ${idx % 2 === 1 ? 'reverse' : ''}">
           <div class="model-info">
@@ -1079,14 +1067,10 @@ function renderModelCards(models, projectName) {
                 ${imgs.map((_, i) => `<span class="${i === 0 ? 'active' : ''}" onclick="goToSlide('${carouselId}', ${i})"></span>`).join('')}
               </div>` : ''}
             ` : vids.length ? `
-              <div id="${vidWrapId}" style="position:absolute;inset:0;width:100%;height:100%;">
-                <iframe class="model-video"
-                  src="${driveVideoUrl(vids[0])}"
-                  allow="autoplay; encrypted-media; fullscreen"
-                  allowfullscreen
-                  referrerpolicy="no-referrer"
-                  loading="lazy"></iframe>
-              </div>
+              <video class="model-video" controls playsinline preload="metadata">
+                <source src="${driveVideoUrl(vids[0])}" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
             ` : `
               <div class="carousel-placeholder">📸 No photos/videos yet<br><small>(Add via Google Drive IDs)</small></div>
             `}
@@ -1309,7 +1293,7 @@ form.addEventListener('submit', (e) => {
     });
 });
 
-// Terms modal — laging lumalabas kada visit
+// Terms modal
 const termsModal = document.getElementById('termsModal');
 const termsAccept = document.getElementById('termsAccept');
 termsModal.classList.add('open');
